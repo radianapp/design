@@ -1,5 +1,86 @@
 "use strict";
 
+const STUDIO_I18N = {
+  en: {
+    nav_curated: "Curated Presets",
+    nav_projects: "Recent Projects",
+    nav_about: "About & Contact",
+    nav_privacy: "Privacy",
+    nav_terms: "Terms",
+    btn_create: "Create DESIGN.md",
+    btn_explore: "Explore Curated Presets",
+    hero_badge: "Open Source • MIT License • Local-First",
+    hero_title: "Stop AI Slop. Give Your Coding Agent a Real Visual Contract.",
+    hero_lead: "AI coding agents write fast code, yet without a structured DESIGN.md, every new screen drifts in color, contrast, and spacing. Radian Design turns raw hex ideas or screenshots into deterministic OKLCH palettes, stress-tests them across 5 live UI specimens, and exports clean tokens—100% locally on your machine.",
+    card1_t: "New from Scratch + OKLCH",
+    card1_d: "Start with 1 primary and 1 neutral color. Compute 16 accessible Light & Dark tokens in < 100 ms.",
+    card1_cta: "Open OKLCH Wizard",
+    card2_t: "Import DESIGN.md / Code",
+    card2_d: "Load an existing DESIGN.md, theme.css, or W3C tokens.json.",
+    card3_t: "Extract from Image",
+    card3_d: "Extract dominant hex & area ratios via Pillow, then enrich typography & rules via Vision AI.",
+    how_title: "How to Use (3 Simple Steps)",
+    how_sub: "Designed so anyone—even non-designers—can build consistent UI rules.",
+    step1_t: "1. Pick 1 Color or Upload Image",
+    step1_d: "Choose a primary color or screenshot. Radian automatically builds Light & Dark palettes.",
+    step2_t: "2. Preview & Auto-Fix Contrast",
+    step2_d: "Test on 5 real page layouts and fix unreadable text colors with one click.",
+    step3_t: "3. Export or Copy AI Prompt",
+    step3_d: "Save CSS/Tailwind files or copy the AI Prompt directly into your coding assistant.",
+    inst_title: "Beginner Installation Guide (Step-by-Step)",
+    inst_sub: "New to Python or uv? Follow these 3 easy steps on your computer:",
+    inst_s1: "Step 1: Install uv (fast Python tool manager, 1x setup)",
+    inst_s2: "Step 2: Clone repository & install via uv tool",
+    inst_s3: "Step 3: Open Studio in your browser",
+    start_design_title: "Start Designing Now",
+    start_design_sub: "Pick one of the 3 entry points below to open the Studio Workspace.",
+    recent_title: "Recent Local Projects",
+    recent_sub: "Your recently opened local DESIGN.md workspaces stored safely on this machine.",
+    curated_title: "Curated Visual Presets",
+    curated_sub: "Live miniature previews — click any preset to inspect and customize in Studio.",
+    modal_create_title: "Create New DESIGN.md (OKLCH)",
+  },
+  id: {
+    nav_curated: "Preset Kurasi",
+    nav_projects: "Proyek Lokal",
+    nav_about: "Tentang & Kontak",
+    nav_privacy: "Privasi",
+    nav_terms: "Ketentuan",
+    btn_create: "Buat DESIGN.md",
+    btn_explore: "Jelajahi Preset Kurasi",
+    hero_badge: "Open Source • Lisensi MIT • 100% Local-First",
+    hero_title: "Hentikan AI Slop. Beri Coding Agent Anda Kontrak Visual Nyata.",
+    hero_lead: "AI coding agent cepat menulis kode, namun tanpa DESIGN.md yang terstruktur, setiap layar berubah-ubah warna, kontras, dan jaraknya. Radian Design mengubah ide hex atau screenshot menjadi palet OKLCH deterministik, mengujinya di 5 studi kasus nyata, dan mengekspor token bersih—100% lokal di mesin Anda.",
+    card1_t: "Mulai dari Nol + OKLCH",
+    card1_d: "Masukkan 1 warna primer & 1 netral. Hitung 16 token Light & Dark aksesibel dalam < 100 ms.",
+    card1_cta: "Buka Wizard OKLCH",
+    card2_t: "Impor DESIGN.md / Kode",
+    card2_d: "Muat file DESIGN.md, theme.css, atau W3C tokens.json yang sudah ada.",
+    card3_t: "Ekstrak dari Gambar",
+    card3_d: "Ekstrak hex dominan & rasio area lewat Pillow, lalu lengkapi tipografi & aturan via Vision AI.",
+    how_title: "Cara Penggunaan (3 Langkah Mudah)",
+    how_sub: "Dirancang agar siapa saja—termasuk non-desainer—bisa membuat aturan UI yang konsisten.",
+    step1_t: "1. Pilih 1 Warna atau Unggah Gambar",
+    step1_d: "Pilih warna utama atau screenshot. Radian otomatis menyusun palet Light & Dark.",
+    step2_t: "2. Uji Tampilan & Perbaiki Kontras",
+    step2_d: "Coba langsung di 5 layout nyata dan perbaiki teks buram dengan satu klik.",
+    step3_t: "3. Ekspor Kode atau Salin Prompt AI",
+    step3_d: "Simpan file CSS/Tailwind atau salin Prompt AI langsung ke asisten coding Anda.",
+    inst_title: "Panduan Instalasi Pemula (Langkah demi Langkah)",
+    inst_sub: "Belum pernah memakai Python atau uv? Ikuti 3 langkah mudah berikut:",
+    inst_s1: "Langkah 1: Pasang uv (pengelola alat Python super cepat, cukup 1x)",
+    inst_s2: "Langkah 2: Clone repositori & instal via uv tool",
+    inst_s3: "Langkah 3: Jalankan Studio di browser Anda",
+    start_design_title: "Mulai Desain Sekarang",
+    start_design_sub: "Pilih salah satu dari 3 pintu masuk di bawah untuk membuka Studio Workspace.",
+    recent_title: "Proyek Lokal Terbaru",
+    recent_sub: "Daftar proyek DESIGN.md lokal yang baru Anda buka di komputer ini.",
+    curated_title: "Galeri Preset Kurasi",
+    curated_sub: "Pratinjau mini langsung — klik preset mana saja untuk dikustomisasi di Studio.",
+    modal_create_title: "Buat DESIGN.md Baru (OKLCH)",
+  },
+};
+
 const state = {
   design: null,
   markdown: "",
@@ -9,6 +90,9 @@ const state = {
   stressMode: "normal",
   viewport: "1440",
   syncTimer: null,
+  lang: localStorage.getItem("radian_lang") || "en",
+  presets: [],
+  curatedCategory: "All",
   googleFonts: [
     "Figtree", "Inter", "Plus Jakarta Sans", "DM Sans", "Space Grotesk",
     "Manrope", "Outfit", "Source Sans 3", "Playfair Display", "Merriweather",
@@ -48,6 +132,8 @@ function applyWorkspacePayload(payload) {
   state.lintReport = payload.lint_report;
 
   qs("#scr-hub").classList.add("hidden");
+  qs("#scr-curated")?.classList.add("hidden");
+  qs("#scr-projects")?.classList.add("hidden");
   qs("#scr-info").classList.add("hidden");
   qs("#modal-create").classList.add("hidden");
   qs("#scr-workspace").classList.remove("hidden");
@@ -239,64 +325,129 @@ function scheduleSyncDesign() {
   }, 60);
 }
 
-async function loadHubData() {
-  const resp = await fetch("/api/projects/recent");
-  if (!resp.ok) return;
-  const data = await resp.json();
-
+function renderCuratedGallery() {
   const gallery = qs("#preset-gallery");
+  if (!gallery) return;
+  const query = (qs("#curated-search")?.value || "").trim().toLowerCase();
+  const categories = ["All", ...new Set(state.presets.map((p) => p.category))];
+
+  const filterBox = qs("#curated-filters");
+  if (filterBox) {
+    filterBox.innerHTML = "";
+    categories.forEach((cat) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `case-tab ${state.curatedCategory === cat ? "active" : ""}`;
+      btn.textContent = cat;
+      btn.addEventListener("click", () => {
+        state.curatedCategory = cat;
+        renderCuratedGallery();
+      });
+      filterBox.appendChild(btn);
+    });
+  }
+
   gallery.innerHTML = "";
   loadGoogleFontsForDesign({
     font_sans: "Inter, Plus Jakarta Sans, DM Sans, Outfit",
     font_display: "Playfair Display, Source Sans 3",
   });
-  data.presets.forEach((p) => {
-    const mode = p.default_mode === "dark" ? "dark" : "light";
-    const c = p.colors[mode];
-    const fontName = p.typography.font_sans.split(",")[0];
-    const card = document.createElement("article");
-    card.className = "preset-card";
-    card.innerHTML = `
-      <div class="preset-thumb" style="background:${c.background};color:${c.on_background};font-family:'${fontName}', sans-serif;">
-        <div class="preset-thumb-bar">
-          <span style="font-weight:700;font-size:11px;opacity:0.85;">${p.category}</span>
-          <span class="preset-thumb-pill" style="background:${c.primary};color:${c.on_primary};border-radius:${p.radius_md};">CTA</span>
-        </div>
-        <div style="font-size:16px;font-weight:700;line-height:1.15;margin:4px 0;">${p.title}</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-          <div class="preset-thumb-card" style="background:${c.surface};color:${c.on_surface};border-color:${c.border};border-radius:${p.radius_md};font-size:10px;">
-            <strong style="color:${c.primary};">99.9%</strong><br>Metric
+
+  state.presets
+    .filter((p) => {
+      const matchCat = state.curatedCategory === "All" || p.category === state.curatedCategory;
+      const matchQ =
+        !query ||
+        p.title.toLowerCase().includes(query) ||
+        p.tagline.toLowerCase().includes(query) ||
+        p.category.toLowerCase().includes(query);
+      return matchCat && matchQ;
+    })
+    .forEach((p) => {
+      const mode = p.default_mode === "dark" ? "dark" : "light";
+      const c = p.colors[mode];
+      const fontName = p.typography.font_sans.split(",")[0];
+      const card = document.createElement("article");
+      card.className = "preset-card";
+      card.innerHTML = `
+        <div class="preset-thumb" style="background:${c.background};color:${c.on_background};font-family:'${fontName}', sans-serif;">
+          <div class="preset-thumb-bar">
+            <span style="font-weight:700;font-size:11px;opacity:0.85;">${p.category}</span>
+            <span class="preset-thumb-pill" style="background:${c.primary};color:${c.on_primary};border-radius:${p.radius_md};">CTA</span>
           </div>
-          <div class="preset-thumb-card" style="background:${c.surface_variant};color:${c.on_surface_variant};border-color:${c.border};border-radius:${p.radius_md};font-size:10px;">
-            ${fontName}<br>${p.radius_md}
+          <div style="font-size:16px;font-weight:700;line-height:1.15;margin:4px 0;">${p.title}</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <div class="preset-thumb-card" style="background:${c.surface};color:${c.on_surface};border-color:${c.border};border-radius:${p.radius_md};font-size:10px;">
+              <strong style="color:${c.primary};">99.9%</strong><br>Metric
+            </div>
+            <div class="preset-thumb-card" style="background:${c.surface_variant};color:${c.on_surface_variant};border-color:${c.border};border-radius:${p.radius_md};font-size:10px;">
+              ${fontName}<br>${p.radius_md}
+            </div>
           </div>
         </div>
-      </div>
-      <div class="preset-body">
-        <strong style="font-size:14px;">${p.title}</strong>
-        <span class="muted">${p.tagline}</span>
-        <div class="preset-swatches">
-          <span class="swatch-dot" style="background:${c.primary}"></span>
-          <span class="swatch-dot" style="background:${c.surface}"></span>
-          <span class="swatch-dot" style="background:${c.secondary}"></span>
-          <span class="swatch-dot" style="background:${c.on_surface}"></span>
+        <div class="preset-body">
+          <strong style="font-size:14px;">${p.title}</strong>
+          <span class="muted">${p.tagline}</span>
+          <div class="preset-swatches">
+            <span class="swatch-dot" style="background:${c.primary}"></span>
+            <span class="swatch-dot" style="background:${c.surface}"></span>
+            <span class="swatch-dot" style="background:${c.secondary}"></span>
+            <span class="swatch-dot" style="background:${c.on_surface}"></span>
+          </div>
         </div>
-      </div>
-    `;
-    card.addEventListener("click", () => openPreset(p.id));
-    gallery.appendChild(card);
-  });
+      `;
+      card.addEventListener("click", () => openPreset(p.id));
+      gallery.appendChild(card);
+    });
+}
+
+async function loadHubData() {
+  const resp = await fetch("/api/projects/recent");
+  if (!resp.ok) return;
+  const data = await resp.json();
+  state.presets = data.presets || [];
+  renderCuratedGallery();
 
   const recentBox = qs("#recent-projects-container");
   if (!data.recent_projects.length) {
-    recentBox.innerHTML = `<p class="muted" style="padding:16px;">No recent local projects yet. Start from scratch, import a file, or pick a preset above.</p>`;
+    recentBox.innerHTML = `<p class="muted" style="padding:16px;">No recent local projects yet. Export or open a local DESIGN.md to save it here.</p>`;
   } else {
     const rows = data.recent_projects
       .map(
-        (r) => `<tr><td><strong>${r.name}</strong></td><td><code>${r.design_md_path}</code></td><td>${r.lint_error_count} errors</td></tr>`
+        (r) => `<tr>
+          <td><strong>${r.name}</strong></td>
+          <td><code>${r.design_md_path}</code></td>
+          <td><span class="badge ${r.lint_error_count > 0 ? "badge-red" : "badge-green"}">${r.lint_error_count} errors</span></td>
+          <td style="text-align:right;white-space:nowrap;">
+            <button class="btn btn-secondary btn-xs recent-open-btn" data-path="${r.design_md_path}" type="button">Open</button>
+            <button class="btn btn-secondary btn-xs recent-del-btn" data-id="${r.id}" type="button" style="color:#b91c1c;">Delete</button>
+          </td>
+        </tr>`
       )
       .join("");
-    recentBox.innerHTML = `<table class="recent-table"><thead><tr><th>Name</th><th>Path</th><th>Lint</th></tr></thead><tbody>${rows}</tbody></table>`;
+    recentBox.innerHTML = `<table class="recent-table"><thead><tr><th>Name</th><th>Path</th><th>Lint</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+
+    recentBox.querySelectorAll(".recent-open-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const resp = await fetch("/api/projects/open", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ path: btn.dataset.path }),
+        });
+        if (resp.ok) applyWorkspacePayload(await resp.json());
+        else showBanner("Could not open local project path.");
+      });
+    });
+
+    recentBox.querySelectorAll(".recent-del-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const resp = await fetch(`/api/projects/recent/${btn.dataset.id}`, { method: "DELETE" });
+        if (resp.ok) {
+          showToast("✓ Project removed from local history.");
+          loadHubData();
+        }
+      });
+    });
   }
 }
 
@@ -349,19 +500,44 @@ async function fetchGoogleFontsCatalog() {
 }
 
 function bindEvents() {
-  const openCreateModal = (tabName = "scratch") => {
+  const applyLanguage = () => {
+    const dict = STUDIO_I18N[state.lang] || STUDIO_I18N.en;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.getAttribute("data-i18n");
+      if (dict[k]) el.textContent = dict[k];
+    });
+    const langBtn = qs("#btn-lang-toggle");
+    if (langBtn) langBtn.textContent = state.lang === "id" ? "EN" : "ID";
+  };
+
+  const openCreateModal = () => {
     qs("#modal-create").classList.remove("hidden");
-    document.querySelectorAll("[data-create-panel]").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.createPanel === tabName);
-    });
-    ["scratch", "import", "extract"].forEach((name) => {
-      const panel = qs(`#create-panel-${name}`);
-      if (panel) panel.classList.toggle("hidden", name !== tabName);
-    });
+  };
+
+  const openCuratedPage = () => {
+    qs("#scr-hub").classList.add("hidden");
+    qs("#scr-workspace").classList.add("hidden");
+    qs("#scr-projects")?.classList.add("hidden");
+    qs("#scr-info").classList.add("hidden");
+    qs("#scr-curated")?.classList.remove("hidden");
+    renderCuratedGallery();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const openProjectsPage = () => {
+    qs("#scr-hub").classList.add("hidden");
+    qs("#scr-workspace").classList.add("hidden");
+    qs("#scr-curated")?.classList.add("hidden");
+    qs("#scr-info").classList.add("hidden");
+    qs("#scr-projects")?.classList.remove("hidden");
+    loadHubData();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const openInfoPage = (pageName) => {
     qs("#scr-hub").classList.add("hidden");
+    qs("#scr-curated")?.classList.add("hidden");
+    qs("#scr-projects")?.classList.add("hidden");
     qs("#scr-workspace").classList.add("hidden");
     qs("#scr-info").classList.remove("hidden");
     ["about", "privacy", "terms"].forEach((name) => {
@@ -373,6 +549,8 @@ function bindEvents() {
 
   const goHome = () => {
     qs("#scr-workspace").classList.add("hidden");
+    qs("#scr-curated")?.classList.add("hidden");
+    qs("#scr-projects")?.classList.add("hidden");
     qs("#scr-info").classList.add("hidden");
     qs("#scr-hub").classList.remove("hidden");
     qs("#workspace-topbar-actions").classList.add("hidden");
@@ -383,15 +561,37 @@ function bindEvents() {
 
   qs("#btn-home").addEventListener("click", goHome);
   qs("#btn-info-back").addEventListener("click", goHome);
-  qs("#btn-open-create-top").addEventListener("click", () => openCreateModal("scratch"));
-  qs("#btn-hero-create").addEventListener("click", () => openCreateModal("scratch"));
+  qs("#btn-curated-back")?.addEventListener("click", goHome);
+  qs("#btn-projects-back")?.addEventListener("click", goHome);
+  qs("#btn-projects-new")?.addEventListener("click", openCreateModal);
+  qs("#btn-open-create-top").addEventListener("click", openCreateModal);
+  qs("#btn-hero-create").addEventListener("click", openCreateModal);
+  qs("#btn-open-scratch")?.addEventListener("click", openCreateModal);
+  qs("#btn-hero-curated")?.addEventListener("click", openCuratedPage);
+  qs("#btn-hero-projects")?.addEventListener("click", openProjectsPage);
+  qs("#curated-search")?.addEventListener("input", renderCuratedGallery);
   qs("#btn-close-create").addEventListener("click", () => qs("#modal-create").classList.add("hidden"));
-
-  document.querySelectorAll(".open-create-tab").forEach((btn) => {
-    btn.addEventListener("click", () => openCreateModal(btn.dataset.createTab || "scratch"));
+  qs("#btn-lang-toggle")?.addEventListener("click", () => {
+    state.lang = state.lang === "id" ? "en" : "id";
+    localStorage.setItem("radian_lang", state.lang);
+    applyLanguage();
   });
-  document.querySelectorAll("[data-create-panel]").forEach((btn) => {
-    btn.addEventListener("click", () => openCreateModal(btn.dataset.createPanel || "scratch"));
+
+  qs("#nav-curated")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    openCuratedPage();
+  });
+  qs("#ft-curated")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    openCuratedPage();
+  });
+  qs("#nav-projects")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    openProjectsPage();
+  });
+  qs("#ft-projects")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    openProjectsPage();
   });
 
   ["about", "privacy", "terms"].forEach((page) => {
@@ -404,6 +604,8 @@ function bindEvents() {
       openInfoPage(page);
     });
   });
+
+  applyLanguage();
 
   qs("#hub-primary-color").addEventListener("input", (e) => {
     qs("#hub-primary-hex").value = e.target.value.toUpperCase();
@@ -477,6 +679,11 @@ function bindEvents() {
     }
     showBanner(data.ai_error ? `Pillow palette extracted (Vision AI fallback: ${data.ai_error})` : "");
     applyWorkspacePayload(data);
+    showToast(
+      data.used_vision_ai
+        ? "✓ Palette & metadata extracted with Pillow + Vision AI!"
+        : "✓ Palette extracted with Pillow (deterministic)."
+    );
   });
 
   qs("#btn-ws-ramp").addEventListener("click", async () => {
@@ -613,7 +820,16 @@ function bindEvents() {
         ? data.cached
           ? "AI Preview (Cached • Instant)"
           : "AI-Generated Live Preview"
+        : data.ai_error
+        ? `Fallback Preview (${data.ai_error})`
         : "Instant Live Preview (Header, Hero, How It Works, Paket, About, FAQ)";
+      if (forceRegenerate) {
+        showToast(
+          data.used_ai
+            ? "✓ Live Preview generated with AI & cached!"
+            : `AI fallback: ${data.ai_error || "using deterministic preview"}`
+        );
+      }
     } finally {
       loading.classList.add("hidden");
       iframe.classList.remove("hidden");
@@ -708,15 +924,46 @@ function bindEvents() {
   });
   qs("#btn-confirm-export").addEventListener("click", async () => {
     const checked = [...document.querySelectorAll('input[name="fmt"]:checked')].map((el) => el.value);
-    const resp = await fetch("/api/export", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ target_dir: qs("#export-target-dir").value || ".", formats: checked }),
-    });
-    const data = await resp.json();
-    qs("#export-result-msg").textContent = resp.ok
-      ? `Exported ${data.written_files.length} file(s).`
-      : data.detail || "Export failed.";
+    if (!checked.length) {
+      qs("#export-result-msg").textContent = "Select at least 1 export format.";
+      return;
+    }
+
+    const btn = qs("#btn-confirm-export");
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner"></span> Choosing folder...`;
+    try {
+      const pickResp = await fetch("/api/system/pick-folder", { method: "POST" });
+      const pickData = pickResp.ok ? await pickResp.json() : { available: false };
+      if (!pickData.path) {
+        qs("#export-result-msg").textContent = pickData.cancelled
+          ? "Export cancelled."
+          : "No folder selected.";
+        return;
+      }
+
+      btn.innerHTML = `<span class="spinner"></span> Exporting...`;
+      const resp = await fetch("/api/export", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ target_dir: pickData.path, formats: checked }),
+      });
+      const data = await resp.json();
+      if (resp.ok) {
+        qs("#export-result-msg").textContent = "";
+        qs("#modal-export").classList.add("hidden");
+        const count = data.written_files.length;
+        showToast(`✓ ${count} file berhasil disimpan di ${pickData.path}`, 5000);
+        if (typeof showBanner === "function") {
+          showBanner(`✓ ${count} file ekspor berhasil disimpan di folder: ${pickData.path}`, true);
+        }
+      } else {
+        qs("#export-result-msg").textContent = data.detail || "Export failed.";
+      }
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Export Selected Files";
+    }
   });
 
   const syncSettingsFields = (cfg = null) => {

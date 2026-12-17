@@ -112,6 +112,19 @@ async def test_auto_fix_and_export_endpoint(
         assert (export_dir / "DESIGN.md").exists()
         assert (export_dir / "dasa-ui-tokens.css").exists()
 
+        recent_resp = await client.get("/api/projects/recent")
+        assert recent_resp.status_code == 200
+        recent_list = recent_resp.json()["recent_projects"]
+        assert len(recent_list) == 1
+        project_id = recent_list[0]["id"]
+
+        del_resp = await client.delete(f"/api/projects/recent/{project_id}")
+        assert del_resp.status_code == 200
+        assert del_resp.json()["deleted"] is True
+
+        after_resp = await client.get("/api/projects/recent")
+        assert after_resp.json()["recent_projects"] == []
+
 
 @pytest.mark.anyio
 async def test_image_extract_and_settings_endpoints(studio_client: httpx.AsyncClient) -> None:
@@ -176,3 +189,61 @@ async def test_image_extract_and_settings_endpoints(studio_client: httpx.AsyncCl
         )
         assert ai_preview_resp.status_code == 200
         assert "<html" in ai_preview_resp.json()["html"].lower()
+
+
+@pytest.mark.anyio
+async def test_valid_byok_works_for_image_extract_and_ai_regenerate(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """When valid BYOK settings are saved, both extract/image and ai/live-preview use AI."""
+    from radian_design.storage.config import GlobalConfig, save_config
+
+    cfg_path = tmp_path / "config" / "config.toml"
+    save_config(
+        GlobalConfig(
+            ai_provider="openai",
+            ai_model="gemma4",
+            openai_base_url="https://llm.dasa.my.id",
+            api_key="sk-valid-byok",
+        ),
+        config_path=cfg_path,
+    )
+    db = StateDB(db_path=tmp_path / "data" / "state.db")
+    app = create_studio_app(state_db=db, config_path=cfg_path)
+
+    def mock_handler(request: httpx.Request) -> httpx.Response:
+        assert str(request.url) == "https://llm.dasa.my.id/v1/chat/completions"
+        body_text = request.content.decode("utf-8")
+        if "Analyze this UI screenshot" in body_text:
+            content = (
+                '{"name":"Dasa Studio","atmosphere":"Crisp","font_sans":"Inter",'
+                '"font_mono":"JetBrains Mono","dos":["Use tokens"],"donts":["No inline hex"]}'
+            )
+        else:
+            content = "<!DOCTYPE html><html><body><h1>AI Live Page</h1></body></html>"
+        return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+
+    orig_client = httpx.Client
+    monkeypatch.setattr(
+        httpx,
+        "Client",
+        lambda *a, **kw: orig_client(transport=httpx.MockTransport(mock_handler)),
+    )
+
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:8420") as client:
+        ext_resp = await client.post(
+            "/api/extract/image",
+            files={"file": ("ui.png", _make_png_bytes(), "image/png")},
+        )
+        assert ext_resp.status_code == 200
+        assert ext_resp.json()["used_vision_ai"] is True
+        assert ext_resp.json()["design"]["name"] == "Dasa Studio"
+
+        regen_resp = await client.post(
+            "/api/ai/live-preview",
+            json={"case_study": "landing-page", "mode": "light", "force_regenerate": True},
+        )
+        assert regen_resp.status_code == 200
+        assert regen_resp.json()["used_ai"] is True
+        assert "AI Live Page" in regen_resp.json()["html"]

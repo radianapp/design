@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Radian Design — Local Studio</title>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-  <link rel="stylesheet" href="/static/studio.css?v=14">
+  <link rel="stylesheet" href="/static/studio.css?v=22">
   <link id="radian-google-fonts" rel="stylesheet" href="">
 </head>
 <body>
@@ -16,9 +16,6 @@
         <img src="/static/favicon.svg" alt="Radian Design" class="brand-logo">
         <span class="brand-name">Radian Design</span>
       </button>
-      <span class="status-pill local-badge">
-        <span class="dot dot-green"></span> 127.0.0.1
-      </span>
       <span id="workspace-project-name" class="project-pill hidden"></span>
     </div>
 
@@ -40,15 +37,14 @@
 
     <div id="hub-topbar-actions" class="topbar-right">
       <nav class="hub-nav">
-        <a href="#about" id="nav-about">About &amp; Contact</a>
-        <a href="#privacy" id="nav-privacy">Privacy</a>
-        <a href="#terms" id="nav-terms">Terms</a>
-        <a href="https://github.com/radianapp/design.git" target="_blank" rel="noopener">GitHub</a>
+        <a href="#curated" id="nav-curated" data-i18n="nav_curated">Curated Presets</a>
+        <a href="#projects" id="nav-projects" data-i18n="nav_projects">Recent Projects</a>
       </nav>
+      <button id="btn-lang-toggle" class="btn btn-secondary btn-sm" type="button">EN</button>
       <button id="btn-open-settings" class="btn btn-secondary btn-sm" type="button">
         Settings (BYOK / Ollama)
       </button>
-      <button id="btn-open-create-top" class="btn btn-primary btn-sm" type="button">
+      <button id="btn-open-create-top" class="btn btn-primary btn-sm" type="button" data-i18n="btn_create">
         + Create DESIGN.md
       </button>
     </div>
@@ -57,78 +53,213 @@
   <!-- Global Feedback Banner (Loading / Error) -->
   <div id="global-banner" class="banner hidden" role="status"></div>
 
-  <!-- SCR-01: Start / Import Hub (Story-First Open Source Landing) -->
+  <!-- SCR-01: Clean Story-First Studio Home -->
   <main id="scr-hub" class="hub-container">
-    <section class="hero-landing">
-      <span class="badge badge-blue">Open Source • MIT License • Local-First</span>
-      <h1>Stop AI Slop. Give Your Coding Agent a Real Visual Contract.</h1>
-      <p class="hero-lead">
-        AI coding agents write fast code, yet without a structured <code>DESIGN.md</code>, every new
-        screen drifts in color, contrast, and spacing. <strong>Radian Design</strong> turns raw hex
-        ideas or screenshots into deterministic OKLCH palettes, stress-tests them across 5 live UI
-        specimens, and exports clean tokens—100% locally on your machine.
-      </p>
-      <div class="hero-cta-row">
-        <button id="btn-hero-create" class="btn btn-primary" type="button">
-          Create DESIGN.md
-        </button>
-        <a class="btn btn-secondary" href="#preset-section">Explore Presets</a>
-        <code class="cli-pill">uv tool install radian-design</code>
+    <section class="hero-split">
+      <div class="hero-landing" style="padding:0;">
+        <span class="badge badge-blue" data-i18n="hero_badge">Open Source • MIT License • Local-First</span>
+        <h1 data-i18n="hero_title">Stop AI Slop. Give Your Coding Agent a Real Visual Contract.</h1>
+        <p class="hero-lead" data-i18n="hero_lead">
+          AI coding agents write fast code, yet without a structured <code>DESIGN.md</code>, every new
+          screen drifts in color, contrast, and spacing. <strong>Radian Design</strong> turns raw hex
+          ideas or screenshots into deterministic OKLCH palettes, stress-tests them across 5 live UI
+          specimens, and exports clean tokens—100% locally on your machine.
+        </p>
+        <div class="hero-cta-row">
+          <button id="btn-hero-create" class="btn btn-primary" type="button" data-i18n="btn_create">
+            Create DESIGN.md
+          </button>
+          <button id="btn-hero-curated" class="btn btn-secondary" type="button" data-i18n="btn_explore">
+            Explore Curated Presets
+          </button>
+          <button id="btn-hero-projects" class="btn btn-secondary" type="button" data-i18n="nav_projects">
+            Recent Projects
+          </button>
+        </div>
+      </div>
+
+      <!-- Animated Process Hero Illustration -->
+      <div class="hero-anim-card" aria-hidden="true">
+        <svg viewBox="0 0 420 260" width="100%" style="display:block;">
+          <defs>
+            <linearGradient id="hub-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#086AD8"/>
+              <stop offset="100%" stop-color="#38BDF8"/>
+            </linearGradient>
+          </defs>
+          <rect width="420" height="260" rx="14" fill="#0F172A"/>
+          <g stroke="#334155" stroke-width="1" opacity="0.45">
+            <line x1="0" y1="65" x2="420" y2="65"/><line x1="0" y1="130" x2="420" y2="130"/>
+            <line x1="0" y1="195" x2="420" y2="195"/><line x1="140" y1="0" x2="140" y2="260"/>
+            <line x1="280" y1="0" x2="280" y2="260"/>
+          </g>
+          <!-- Flow connector -->
+          <path class="anim-flow-line" d="M 95 130 L 210 130 L 325 130" stroke="url(#hub-grad)" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
+          <!-- Step 1 node -->
+          <g class="anim-float-1">
+            <rect x="24" y="74" width="106" height="112" rx="12" fill="#1E293B" stroke="#334155"/>
+            <circle cx="52" cy="104" r="14" fill="#086AD8"/>
+            <circle cx="84" cy="104" r="14" fill="#64748B"/>
+            <rect x="38" y="132" width="78" height="10" rx="5" fill="#94A3B8" opacity="0.5"/>
+            <text x="38" y="166" fill="#E2E8F0" font-size="11" font-family="sans-serif" font-weight="600">1. Color / Img</text>
+          </g>
+          <!-- Step 2 node -->
+          <g class="anim-float-2">
+            <rect x="157" y="54" width="106" height="152" rx="12" fill="#FFFFFF"/>
+            <rect x="171" y="70" width="78" height="14" rx="7" fill="#DCFCE7"/>
+            <text x="184" y="81" fill="#15803D" font-size="10" font-family="sans-serif" font-weight="700">WCAG AA ✓</text>
+            <rect x="171" y="96" width="78" height="24" rx="6" fill="#086AD8"/>
+            <rect x="171" y="128" width="78" height="10" rx="5" fill="#E2E8F0"/>
+            <rect x="171" y="144" width="56" height="10" rx="5" fill="#E2E8F0"/>
+            <text x="171" y="186" fill="#0F172A" font-size="11" font-family="sans-serif" font-weight="700">2. Specimen UI</text>
+          </g>
+          <!-- Step 3 node -->
+          <g class="anim-float-1">
+            <rect x="290" y="74" width="106" height="112" rx="12" fill="#1E293B" stroke="#334155"/>
+            <rect x="304" y="92" width="78" height="12" rx="4" fill="#38BDF8" opacity="0.25"/>
+            <text x="310" y="102" fill="#7DD3FC" font-size="9" font-family="monospace">DESIGN.md</text>
+            <rect x="304" y="112" width="78" height="12" rx="4" fill="#38BDF8" opacity="0.25"/>
+            <text x="310" y="122" fill="#7DD3FC" font-size="9" font-family="monospace">theme.css</text>
+            <text x="304" y="166" fill="#E2E8F0" font-size="11" font-family="sans-serif" font-weight="600">3. Export Code</text>
+          </g>
+        </svg>
       </div>
     </section>
 
-    <section class="entry-grid" aria-label="Entry points">
-      <article class="card entry-card">
-        <div class="card-head">
-          <span class="badge badge-blue">Deterministik</span>
-          <h2>New from Scratch + OKLCH</h2>
-          <p>Start with 1 primary and 1 neutral color. Compute 16 accessible Light &amp; Dark tokens in &lt; 100 ms.</p>
-        </div>
-        <button class="btn btn-primary open-create-tab" data-create-tab="scratch" type="button">
-          Open OKLCH Wizard
-        </button>
-      </article>
+    <!-- Beginner-Friendly Installation Guide -->
+    <section class="section-block">
+      <div class="card">
+        <h2 style="margin-top:0;" data-i18n="inst_title">Beginner Installation Guide (Step-by-Step)</h2>
+        <p class="muted" data-i18n="inst_sub">New to Python or <code>uv</code>? Follow these 3 easy steps on your computer:</p>
+        <div class="install-steps">
+          <div class="install-step">
+            <strong data-i18n="inst_s1">Step 1: Install <code>uv</code> (fast Python tool manager, 1x setup)</strong>
+            <pre class="code-preview" style="margin-top:6px;"># Windows PowerShell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 
-      <article class="card entry-card">
-        <div class="card-head">
-          <span class="badge badge-slate">Adapter</span>
-          <h2>Import DESIGN.md / Code</h2>
-          <p>Load an existing <code>DESIGN.md</code>, <code>theme.css</code>, or W3C <code>tokens.json</code> to audit &amp; preview.</p>
-        </div>
-        <button class="btn btn-secondary open-create-tab" data-create-tab="import" type="button">
-          Import File or Path
-        </button>
-      </article>
-
-      <article class="card entry-card">
-        <div class="card-head">
-          <span class="badge badge-amber">Pillow + BYOK/Ollama</span>
-          <h2>Extract from Image</h2>
-          <p>Extract dominant hex &amp; area ratios via Pillow, then enrich typography &amp; rules via Vision AI.</p>
-        </div>
-        <button class="btn btn-secondary open-create-tab" data-create-tab="extract" type="button">
-          Upload Screenshot
-        </button>
-      </article>
-    </section>
-
-    <!-- Rich Visual Preset Gallery -->
-    <section id="preset-section" class="section-block">
-      <div class="section-header">
-        <div>
-          <h2>Curated Visual Presets</h2>
-          <p class="muted">Live miniature previews — click any preset to inspect and customize in Studio.</p>
+# macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh</pre>
+          </div>
+          <div class="install-step">
+            <strong data-i18n="inst_s2">Step 2: Clone repository &amp; install via uv tool</strong>
+            <pre class="code-preview" style="margin-top:6px;">git clone https://github.com/radianapp/design.git
+cd design
+uv tool install .</pre>
+          </div>
+          <div class="install-step">
+            <strong data-i18n="inst_s3">Step 3: Open Studio in your browser</strong>
+            <pre class="code-preview" style="margin-top:6px;">radian-design studio</pre>
+          </div>
         </div>
       </div>
-      <div id="preset-gallery" class="preset-grid"></div>
     </section>
 
-    <!-- Recent Projects -->
+    <!-- Step-by-step How to Use (Animated Illustrations) -->
     <section class="section-block">
       <div class="section-header">
-        <h2>Recent Local Projects</h2>
+        <div>
+          <h2 data-i18n="how_title">How to Use (3 Simple Steps)</h2>
+          <p class="muted" data-i18n="how_sub">Designed so anyone—even non-designers—can build consistent UI rules.</p>
+        </div>
       </div>
-      <div id="recent-projects-container" class="card table-card"></div>
+      <div class="entry-grid">
+        <article class="card">
+          <div class="step-anim-box">
+            <svg viewBox="0 0 220 80" width="100%" aria-hidden="true">
+              <circle class="anim-pulse" cx="40" cy="40" r="18" fill="#086AD8"/>
+              <path d="M 66 40 L 100 40" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="110" y="20" width="22" height="40" rx="4" fill="#DBEAFE"/>
+              <rect x="136" y="20" width="22" height="40" rx="4" fill="#086AD8"/>
+              <rect x="162" y="20" width="22" height="40" rx="4" fill="#0F172A"/>
+            </svg>
+          </div>
+          <h3 data-i18n="step1_t">1. Pick 1 Color or Upload Image</h3>
+          <p class="muted" data-i18n="step1_d">Choose a primary color or screenshot. Radian automatically builds Light &amp; Dark palettes.</p>
+        </article>
+        <article class="card">
+          <div class="step-anim-box">
+            <svg viewBox="0 0 220 80" width="100%" aria-hidden="true">
+              <rect x="20" y="14" width="180" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+              <rect class="anim-float-1" x="32" y="26" width="84" height="10" rx="5" fill="#0F172A"/>
+              <rect x="32" y="42" width="54" height="12" rx="6" fill="#086AD8"/>
+              <rect x="132" y="28" width="54" height="22" rx="11" fill="#DCFCE7"/>
+              <text x="142" y="43" fill="#15803D" font-size="10" font-weight="700" font-family="sans-serif">AA 7.2:1</text>
+            </svg>
+          </div>
+          <h3 data-i18n="step2_t">2. Preview &amp; Auto-Fix Contrast</h3>
+          <p class="muted" data-i18n="step2_d">Test on 5 real page layouts and fix unreadable text colors with one click.</p>
+        </article>
+        <article class="card">
+          <div class="step-anim-box">
+            <svg viewBox="0 0 220 80" width="100%" aria-hidden="true">
+              <rect x="24" y="18" width="76" height="44" rx="6" fill="#0F172A"/>
+              <text x="34" y="44" fill="#7DD3FC" font-size="10" font-family="monospace">DESIGN.md</text>
+              <path class="anim-flow-line" d="M 106 40 L 138 40" stroke="#086AD8" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <rect x="144" y="18" width="52" height="44" rx="6" fill="#DBEAFE"/>
+              <text x="152" y="44" fill="#1D4ED8" font-size="10" font-family="monospace">.css</text>
+            </svg>
+          </div>
+          <h3 data-i18n="step3_t">3. Export or Copy AI Prompt</h3>
+          <p class="muted" data-i18n="step3_d">Save CSS/Tailwind files or copy the AI Prompt directly into your coding assistant.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Start / Create Design Actions -->
+    <section class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="start_design_title">Start Designing Now</h2>
+          <p class="muted" data-i18n="start_design_sub">Pick one of the 3 entry points below to open the Studio Workspace.</p>
+        </div>
+      </div>
+      <div class="entry-grid" aria-label="Entry points">
+        <article class="card entry-card">
+          <div class="card-head">
+            <span class="badge badge-blue">Deterministik</span>
+            <h2 data-i18n="card1_t">New from Scratch + OKLCH</h2>
+            <p data-i18n="card1_d">Start with 1 primary and 1 neutral color. Compute 16 accessible Light &amp; Dark tokens in &lt; 100 ms.</p>
+          </div>
+          <button id="btn-open-scratch" class="btn btn-primary" type="button" data-i18n="card1_cta">
+            Open OKLCH Wizard
+          </button>
+        </article>
+
+        <article class="card entry-card">
+          <div class="card-head">
+            <span class="badge badge-slate">Adapter</span>
+            <h2 data-i18n="card2_t">Import DESIGN.md / Code</h2>
+            <p data-i18n="card2_d">Load an existing <code>DESIGN.md</code>, <code>theme.css</code>, or W3C <code>tokens.json</code>.</p>
+          </div>
+          <div class="form-stack">
+            <label class="dropzone" for="import-file-input">
+              <input id="import-file-input" type="file" accept=".md,.css,.json">
+              <span>Drop or choose <strong>DESIGN.md</strong>, <strong>theme.css</strong>, or <strong>tokens.json</strong></span>
+            </label>
+            <div class="color-input-wrap">
+              <input id="import-local-path" type="text" placeholder="e.g. ./DESIGN.md" style="flex:1;padding:7px 10px;border:1px solid var(--studio-border);border-radius:6px;font-size:13px;">
+              <button id="btn-import-path" class="btn btn-secondary btn-sm" type="button">Open</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card entry-card">
+          <div class="card-head">
+            <span class="badge badge-amber">Pillow + BYOK/Ollama</span>
+            <h2 data-i18n="card3_t">Extract from Image</h2>
+            <p data-i18n="card3_d">Extract dominant hex &amp; area ratios via Pillow, then enrich typography &amp; rules via Vision AI.</p>
+          </div>
+          <div class="form-stack">
+            <label class="dropzone" for="extract-image-input">
+              <input id="extract-image-input" type="file" accept="image/png,image/jpeg,image/webp">
+              <span>Upload UI screenshot (<strong>PNG / JPG / WebP</strong>)</span>
+            </label>
+            <p class="legal-note">
+              Extracts color &amp; proportion abstractions only. Ensure you have rights to analyze the reference image.
+            </p>
+          </div>
+        </article>
+      </div>
     </section>
 
     <footer class="hub-footer">
@@ -137,12 +268,41 @@
         <a href="https://design.radian.web.id" target="_blank" rel="noopener">design.radian.web.id</a>
       </div>
       <div class="hub-footer-links">
-        <a href="#about" id="ft-about">About &amp; Contact</a>
-        <a href="#privacy" id="ft-privacy">Privacy</a>
-        <a href="#terms" id="ft-terms">Terms</a>
+        <a href="#curated" id="ft-curated" data-i18n="nav_curated">Curated Presets</a>
+        <a href="#projects" id="ft-projects" data-i18n="nav_projects">Recent Projects</a>
+        <a href="#about" id="ft-about" data-i18n="nav_about">About &amp; Contact</a>
+        <a href="#privacy" id="ft-privacy" data-i18n="nav_privacy">Privacy</a>
+        <a href="#terms" id="ft-terms" data-i18n="nav_terms">Terms</a>
         <a href="https://github.com/radianapp/design.git" target="_blank" rel="noopener">GitHub</a>
       </div>
     </footer>
+  </main>
+
+  <!-- Dedicated Recent Local Projects Page -->
+  <main id="scr-projects" class="hub-container hidden">
+    <div class="section-header" style="margin-bottom:18px;">
+      <div>
+        <button id="btn-projects-back" class="btn btn-secondary btn-sm" type="button" style="margin-bottom:10px;">← Back to Home</button>
+        <h1 style="margin:0;font-size:26px;" data-i18n="recent_title">Recent Local Projects</h1>
+        <p class="muted" data-i18n="recent_sub">Your recently opened local DESIGN.md workspaces stored safely on this machine.</p>
+      </div>
+      <button id="btn-projects-new" class="btn btn-primary btn-sm" type="button" data-i18n="btn_create">+ Create DESIGN.md</button>
+    </div>
+    <div id="recent-projects-container" class="card table-card"></div>
+  </main>
+
+  <!-- Dedicated Curated Visual Presets Page -->
+  <main id="scr-curated" class="hub-container hidden">
+    <div class="section-header" style="margin-bottom:18px;">
+      <div>
+        <button id="btn-curated-back" class="btn btn-secondary btn-sm" type="button" style="margin-bottom:10px;">← Back to Home</button>
+        <h1 style="margin:0;font-size:26px;" data-i18n="curated_title">Curated Visual Presets</h1>
+        <p class="muted" data-i18n="curated_sub">Live miniature previews — click any preset to inspect and customize in Studio.</p>
+      </div>
+      <input id="curated-search" type="text" placeholder="Search presets..." style="padding:8px 12px;border:1px solid var(--studio-border);border-radius:8px;font-size:13px;">
+    </div>
+    <div id="curated-filters" class="case-tabs" style="margin-bottom:18px;"></div>
+    <div id="preset-gallery" class="preset-grid"></div>
   </main>
 
   <!-- Info Pages: About & Contact, Privacy, Terms -->
@@ -197,66 +357,37 @@
     </article>
   </main>
 
-  <!-- Create / Import DESIGN.md Modal Dialog -->
+  <!-- Create DESIGN.md Modal Dialog (From Scratch OKLCH Only) -->
   <div id="modal-create" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h2>Create or Import DESIGN.md</h2>
+        <h2 data-i18n="modal_create_title">Create New DESIGN.md (OKLCH)</h2>
         <button id="btn-close-create" class="icon-btn" type="button" aria-label="Close">✕</button>
       </div>
-      <div class="segmented-tabs">
-        <button class="seg-btn active" data-create-panel="scratch" type="button">From Scratch</button>
-        <button class="seg-btn" data-create-panel="import" type="button">Import File</button>
-        <button class="seg-btn" data-create-panel="extract" type="button">Extract Image</button>
-      </div>
-      <div class="modal-body">
-        <div id="create-panel-scratch" class="form-stack">
+      <div class="modal-body form-stack">
+        <label class="field">
+          <span>Project Name</span>
+          <input id="hub-name" type="text" value="Nusantara Cloud" placeholder="My Design System">
+        </label>
+        <div class="color-row">
           <label class="field">
-            <span>Project Name</span>
-            <input id="hub-name" type="text" value="Nusantara Cloud" placeholder="My Design System">
-          </label>
-          <div class="color-row">
-            <label class="field">
-              <span>Primary</span>
-              <div class="color-input-wrap">
-                <input id="hub-primary-color" type="color" value="#086AD8">
-                <input id="hub-primary-hex" type="text" value="#086AD8" maxlength="7">
-              </div>
-            </label>
-            <label class="field">
-              <span>Neutral</span>
-              <div class="color-input-wrap">
-                <input id="hub-neutral-color" type="color" value="#64748B">
-                <input id="hub-neutral-hex" type="text" value="#64748B" maxlength="7">
-              </div>
-            </label>
-          </div>
-          <button id="btn-generate-ramp" class="btn btn-primary" type="button">
-            Generate OKLCH Ramp
-          </button>
-        </div>
-
-        <div id="create-panel-import" class="form-stack hidden">
-          <label class="dropzone" for="import-file-input">
-            <input id="import-file-input" type="file" accept=".md,.css,.json">
-            <span>Drop or choose <strong>DESIGN.md</strong>, <strong>theme.css</strong>, or <strong>tokens.json</strong></span>
+            <span>Primary</span>
+            <div class="color-input-wrap">
+              <input id="hub-primary-color" type="color" value="#086AD8">
+              <input id="hub-primary-hex" type="text" value="#086AD8" maxlength="7">
+            </div>
           </label>
           <label class="field">
-            <span>Or open local file path</span>
-            <input id="import-local-path" type="text" placeholder="e.g. ./DESIGN.md">
+            <span>Neutral</span>
+            <div class="color-input-wrap">
+              <input id="hub-neutral-color" type="color" value="#64748B">
+              <input id="hub-neutral-hex" type="text" value="#64748B" maxlength="7">
+            </div>
           </label>
-          <button id="btn-import-path" class="btn btn-primary" type="button">Open File</button>
         </div>
-
-        <div id="create-panel-extract" class="form-stack hidden">
-          <label class="dropzone" for="extract-image-input">
-            <input id="extract-image-input" type="file" accept="image/png,image/jpeg,image/webp">
-            <span>Upload UI screenshot (<strong>PNG / JPG / WebP</strong>)</span>
-          </label>
-          <p class="legal-note">
-            Extracts color &amp; proportion abstractions only. Ensure you have rights to analyze the reference image.
-          </p>
-        </div>
+        <button id="btn-generate-ramp" class="btn btn-primary" type="button">
+          Generate OKLCH Ramp
+        </button>
       </div>
     </div>
   </div>
@@ -408,11 +539,7 @@
           <label class="check-row"><input type="checkbox" name="fmt" value="tailwind"> <span>tailwind.theme.json</span></label>
           <label class="check-row"><input type="checkbox" name="fmt" value="tokens.json"> <span>tokens.json (W3C DTCG)</span></label>
 
-          <label class="field" style="margin-top: 12px;">
-            <span>Target Local Directory</span>
-            <input id="export-target-dir" type="text" value=".">
-          </label>
-          <div id="export-result-msg" class="muted"></div>
+          <div id="export-result-msg" class="muted" style="margin-top:12px;"></div>
         </div>
         <div class="export-preview">
           <div class="group-header">
@@ -512,7 +639,7 @@
   <!-- Floating Bottom-Right Toast Notification -->
   <div id="studio-toast" class="studio-toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="/static/specimens.js?v=14"></script>
-  <script src="/static/studio.js?v=14"></script>
+  <script src="/static/specimens.js?v=22"></script>
+  <script src="/static/studio.js?v=22"></script>
 </body>
 </html>

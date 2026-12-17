@@ -145,6 +145,27 @@ def create_studio_app(
     async def health() -> dict[str, str]:
         return {"status": "ok", "host": "127.0.0.1"}
 
+    @app.post("/api/system/pick-folder")
+    async def pick_local_folder() -> dict[str, Any]:
+        """Open a native OS folder picker dialog on the local machine."""
+        import asyncio
+
+        def _open_dialog() -> dict[str, Any]:
+            try:
+                import tkinter as tk
+                from tkinter import filedialog
+
+                root = tk.Tk()
+                root.withdraw()
+                root.attributes("-topmost", True)
+                selected = filedialog.askdirectory(title="Select Export Target Folder")
+                root.destroy()
+                return {"available": True, "path": selected or "", "cancelled": not bool(selected)}
+            except Exception as exc:
+                return {"available": False, "path": "", "cancelled": True, "error": str(exc)}
+
+        return await asyncio.to_thread(_open_dialog)
+
     @app.get("/api/fonts/google")
     async def list_google_fonts() -> dict[str, Any]:
         if _GOOGLE_FONTS_CACHE:
@@ -207,6 +228,11 @@ def create_studio_app(
             "presets": preset_cards,
             "current": _serialize_workspace(session_state["design"]),
         }
+
+    @app.delete("/api/projects/recent/{project_id}")
+    async def remove_recent_project(project_id: str) -> dict[str, bool]:
+        deleted = db.delete_recent_project(project_id)
+        return {"deleted": deleted}
 
     @app.post("/api/projects/open")
     async def open_project(req: OpenProjectRequest) -> dict[str, Any]:
@@ -334,6 +360,20 @@ def create_studio_app(
             )
         except (PathSecurityError, OSError, ValueError) as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        if written:
+            resolved_dir = target_dir.resolve()
+            design_md_candidate = resolved_dir / "DESIGN.md"
+            recorded_path = (
+                design_md_candidate if design_md_candidate.exists() else written[0]
+            )
+            report = lint_design(design)
+            db.upsert_recent_project(
+                name=design.name,
+                root_path=str(resolved_dir),
+                design_md_path=str(recorded_path),
+                lint_error_count=report.error_count,
+            )
 
         return {
             "written_files": [str(p) for p in written],

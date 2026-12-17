@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radian Design — Kontrak Visual DESIGN.md untuk Coding Agent</title>
+  <meta name="description" content="Radian Design mengubah ide warna atau screenshot menjadi palet OKLCH terukur WCAG AA, mengujinya di 5 specimen UI langsung, dan mengekspor DESIGN.md secara lokal.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+      --primary: #086AD8;
+      --primary-hover: #0657B4;
+      --primary-soft: #EFF6FF;
+      --green: #15803D;
+      --green-soft: #DCFCE7;
+      --code-bg: #0F172A;
+      --code-fg: #E2E8F0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--text);
+    }
+    .brand img { width: 28px; height: 28px; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-alt); text-decoration: none; }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--primary-hover); color: #FFFFFF; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+
+    /* Layout */
+    .container { max-width: 1120px; margin: 0 auto; padding: 36px 24px 64px; }
+    .section { margin-top: 56px; }
+    .section-head { margin-bottom: 20px; }
+    .section-head h2 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+    .muted { color: var(--muted); margin: 0; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 14px 0 16px;
+    }
+    .hero p { font-size: 17px; color: var(--muted); margin: 0 0 24px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card h3 { margin: 12px 0 8px; font-size: 18px; }
+    .step-anim {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    /* Code blocks */
+    .install-list { display: grid; gap: 16px; margin-top: 18px; }
+    .install-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--bg);
+    }
+    .install-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Info section (About / Privacy / Terms) */
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .hidden { display: none !important; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 64px;
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+    /* Animations */
+    @keyframes flowDash { to { stroke-dashoffset: -28; } }
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes pulseSoft { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    .anim-flow { animation: flowDash 1.6s linear infinite; }
+    .anim-float-1 { animation: floatSoft 3.4s ease-in-out infinite; }
+    .anim-float-2 { animation: floatSoft 3.4s ease-in-out 0.6s infinite; }
+    .anim-pulse { transform-origin: center; transform-box: fill-box; animation: pulseSoft 2.4s ease-in-out infinite; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <img src="./favicon.svg" alt="Radian Design">
+        <span>Radian Design</span>
+      </a>
+      <div class="nav-actions">
+        <nav class="nav-links">
+          <a href="#install" data-i18n="nav_install">Instalasi</a>
+          <a href="#how" data-i18n="nav_how">Cara Pakai</a>
+          <a href="#features" data-i18n="nav_features">Fitur</a>
+          <a href="#info" data-i18n="nav_info">Tentang &amp; Legal</a>
+        </nav>
+        <button id="btn-lang" class="btn btn-sm" type="button">EN</button>
+        <a href="https://github.com/radianapp/design.git" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="badge" data-i18n="hero_badge">Open Source • Lisensi MIT • 100% Local-First</span>
+        <h1 data-i18n="hero_title">Hentikan AI Slop. Beri Coding Agent Anda Kontrak Visual Nyata.</h1>
+        <p data-i18n="hero_lead">
+          Agen coding AI menulis kode sangat cepat, namun tanpa <code>DESIGN.md</code> yang terstruktur,
+          setiap layar baru mudah melenceng dalam warna, kontras, dan jarak. <strong>Radian Design</strong>
+          mengubah ide warna atau tangkapan layar menjadi palet OKLCH deterministik, mengujinya di 5
+          specimen UI langsung, lalu mengekspor token bersih—100% lokal di komputer Anda.
+        </p>
+        <div class="cta-row">
+          <a href="#install" class="btn btn-primary" data-i18n="cta_install">Panduan Instalasi</a>
+          <a href="https://github.com/radianapp/design.git" target="_blank" rel="noopener" class="btn" data-i18n="cta_repo">Lihat Repository</a>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-hidden="true">
+        <svg viewBox="0 0 420 260" width="100%" style="display:block;border-radius:10px;">
+          <defs>
+            <linearGradient id="hub-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#086AD8"/>
+              <stop offset="100%" stop-color="#38BDF8"/>
+            </linearGradient>
+          </defs>
+          <rect width="420" height="260" rx="14" fill="#0F172A"/>
+          <g stroke="#334155" stroke-width="1" opacity="0.45">
+            <line x1="0" y1="65" x2="420" y2="65"/><line x1="0" y1="130" x2="420" y2="130"/>
+            <line x1="0" y1="195" x2="420" y2="195"/><line x1="140" y1="0" x2="140" y2="260"/>
+            <line x1="280" y1="0" x2="280" y2="260"/>
+          </g>
+          <path class="anim-flow" d="M 95 130 L 210 130 L 325 130" stroke="url(#hub-grad)" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
+          <g class="anim-float-1">
+            <rect x="24" y="74" width="106" height="112" rx="12" fill="#1E293B" stroke="#334155"/>
+            <circle cx="52" cy="104" r="14" fill="#086AD8"/>
+            <circle cx="84" cy="104" r="14" fill="#64748B"/>
+            <rect x="38" y="132" width="78" height="10" rx="5" fill="#94A3B8" opacity="0.5"/>
+            <text x="38" y="166" fill="#E2E8F0" font-size="11" font-family="sans-serif" font-weight="600">1. Color / Img</text>
+          </g>
+          <g class="anim-float-2">
+            <rect x="157" y="54" width="106" height="152" rx="12" fill="#FFFFFF"/>
+            <rect x="171" y="70" width="78" height="14" rx="7" fill="#DCFCE7"/>
+            <text x="184" y="81" fill="#15803D" font-size="10" font-family="sans-serif" font-weight="700">WCAG AA ✓</text>
+            <rect x="171" y="96" width="78" height="24" rx="6" fill="#086AD8"/>
+            <rect x="171" y="128" width="78" height="10" rx="5" fill="#E2E8F0"/>
+            <rect x="171" y="144" width="56" height="10" rx="5" fill="#E2E8F0"/>
+            <text x="171" y="186" fill="#0F172A" font-size="11" font-family="sans-serif" font-weight="700">2. Specimen UI</text>
+          </g>
+          <g class="anim-float-1">
+            <rect x="290" y="74" width="106" height="112" rx="12" fill="#1E293B" stroke="#334155"/>
+            <rect x="304" y="92" width="78" height="12" rx="4" fill="#38BDF8" opacity="0.25"/>
+            <text x="310" y="102" fill="#7DD3FC" font-size="9" font-family="monospace">DESIGN.md</text>
+            <rect x="304" y="112" width="78" height="12" rx="4" fill="#38BDF8" opacity="0.25"/>
+            <text x="310" y="122" fill="#7DD3FC" font-size="9" font-family="monospace">theme.css</text>
+            <text x="304" y="166" fill="#E2E8F0" font-size="11" font-family="sans-serif" font-weight="600">3. Export Code</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Installation Guide -->
+    <section id="install" class="section">
+      <div class="card">
+        <div class="section-head" style="margin-bottom:10px;">
+          <h2 data-i18n="inst_title">Panduan Instalasi Pemula (Langkah demi Langkah)</h2>
+          <p class="muted" data-i18n="inst_sub">Belum pernah memakai Python atau <code>uv</code>? Ikuti 3 langkah mudah ini di komputer Anda:</p>
+        </div>
+        <div class="install-list">
+          <div class="install-item">
+            <div class="install-item-head">
+              <strong data-i18n="inst_s1">Langkah 1: Pasang <code>uv</code> (pengelola alat Python super cepat, cukup 1x)</strong>
+              <button class="btn btn-sm copy-btn" data-copy="powershell -ExecutionPolicy ByPass -c &quot;irm https://astral.sh/uv/install.ps1 | iex&quot;">Copy (Win)</button>
+            </div>
+            <pre># Windows PowerShell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+# macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh</pre>
+          </div>
+
+          <div class="install-item">
+            <div class="install-item-head">
+              <strong data-i18n="inst_s2">Langkah 2: Clone repositori &amp; pasang lewat <code>uv tool</code></strong>
+              <button class="btn btn-sm copy-btn" data-copy="git clone https://github.com/radianapp/design.git&#10;cd design&#10;uv tool install .">Copy</button>
+            </div>
+            <pre>git clone https://github.com/radianapp/design.git
+cd design
+uv tool install .</pre>
+          </div>
+
+          <div class="install-item">
+            <div class="install-item-head">
+              <strong data-i18n="inst_s3">Langkah 3: Jalankan Studio di browser Anda</strong>
+              <button class="btn btn-sm copy-btn" data-copy="radian-design studio">Copy</button>
+            </div>
+            <pre>radian-design studio</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Use -->
+    <section id="how" class="section">
+      <div class="section-head">
+        <h2 data-i18n="how_title">Cara Penggunaan (3 Langkah Sederhana)</h2>
+        <p class="muted" data-i18n="how_sub">Dirancang agar siapa saja—bahkan non-desainer—bisa menyusun aturan UI yang konsisten.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="step-anim">
+            <svg viewBox="0 0 220 80" width="100%" aria-hidden="true">
+              <circle class="anim-pulse" cx="40" cy="40" r="18" fill="#086AD8"/>
+              <path d="M 66 40 L 100 40" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="110" y="20" width="22" height="40" rx="4" fill="#DBEAFE"/>
+              <rect x="136" y="20" width="22" height="40" rx="4" fill="#086AD8"/>
+              <rect x="162" y="20" width="22" height="40" rx="4" fill="#0F172A"/>
+            </svg>
+          </div>
+          <h3 data-i18n="step1_t">1. Pilih 1 Warna atau Unggah Gambar</h3>
+          <p class="muted" data-i18n="step1_d">Masukkan warna utama atau screenshot referensi. Radian otomatis menghitung palet Light &amp; Dark OKLCH.</p>
+        </article>
+
+        <article class="card">
+          <div class="step-anim">
+            <svg viewBox="0 0 220 80" width="100%" aria-hidden="true">
+              <rect x="20" y="14" width="180" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+              <rect class="anim-float-1" x="32" y="26" width="84" height="10" rx="5" fill="#0F172A"/>
+              <rect x="32" y="42" width="54" height="12" rx="6" fill="#086AD8"/>
+              <rect x="132" y="28" width="54" height="22" rx="11" fill="#DCFCE7"/>
+              <text x="142" y="43" fill="#15803D" font-size="10" font-weight="700" font-family="sans-serif">AA 7.2:1</text>
+            </svg>
+          </div>
+          <h3 data-i18n="step2_t">2. Pratinjau &amp; Perbaiki Kontras</h3>
+          <p class="muted" data-i18n="step2_d">Uji di 5 layout nyata (SaaS, Data Table, Form, Mobile, E-Commerce) dan perbaiki kontras dengan 1 klik.</p>
+        </article>
+
+        <article class="card">
+          <div class="step-anim">
+            <svg viewBox="0 0 220 80" width="100%" aria-hidden="true">
+              <rect x="24" y="18" width="76" height="44" rx="6" fill="#0F172A"/>
+              <text x="34" y="44" fill="#7DD3FC" font-size="10" font-family="monospace">DESIGN.md</text>
+              <path class="anim-flow" d="M 106 40 L 138 40" stroke="#086AD8" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <rect x="144" y="18" width="52" height="44" rx="6" fill="#DBEAFE"/>
+              <text x="152" y="44" fill="#1D4ED8" font-size="10" font-family="monospace">.css</text>
+            </svg>
+          </div>
+          <h3 data-i18n="step3_t">3. Ekspor atau Salin AI Prompt</h3>
+          <p class="muted" data-i18n="step3_d">Simpan <code>DESIGN.md</code>, CSS Variables, Tailwind, atau W3C JSON langsung ke folder proyek Anda.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Key Features -->
+    <section id="features" class="section">
+      <div class="section-head">
+        <h2 data-i18n="feat_title">Kenapa Memakai Radian Design?</h2>
+        <p class="muted" data-i18n="feat_sub">Dibuat agar tim developer dan coding agent berbicara dalam kontrak visual yang sama.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-i18n="f1_t">Palet OKLCH Deterministik &amp; WCAG AA</h3>
+          <p class="muted" data-i18n="f1_d">Menghasilkan 16 token warna Light &amp; Dark secara matematis dengan verifikasi rasio kontras WCAG 2.1 AA/AAA otomatis.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f2_t">Ekstraksi Gambar + BYOK / Ollama</h3>
+          <p class="muted" data-i18n="f2_d">Ekstrak warna dominan &amp; rasio area lokal lewat Pillow, lalu perkaya tipografi &amp; aturan komponen lewat Ollama atau API key Anda sendiri.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f3_t">Google Fonts &amp; Live Web Preview</h3>
+          <p class="muted" data-i18n="f3_d">Coba pasangan font langsung di kanvas dan pratinjau halaman web lengkap sebelum mengekspor ke kode produksi.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f4_t">Ekspor Multi-Format Siap Pakai</h3>
+          <p class="muted" data-i18n="f4_d">Hasilkan <code>DESIGN.md</code>, <code>theme.css</code>, <code>dasa-ui-tokens.css</code>, <code>tailwind.theme.json</code>, dan <code>tokens.json</code> (W3C DTCG).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Privacy / Terms -->
+    <section id="info" class="section">
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="about" data-i18n="tab_about">Tentang &amp; Kontak</button>
+          <button class="tab-btn" data-tab="privacy" data-i18n="tab_privacy">Kebijakan Privasi</button>
+          <button class="tab-btn" data-tab="terms" data-i18n="tab_terms">Ketentuan Penggunaan</button>
+        </div>
+
+        <div id="tab-about">
+          <span class="badge">Open Source • MIT License</span>
+          <h3 data-i18n="about_h">Cerita di Balik Radian Design</h3>
+          <p class="muted" data-i18n="about_p">
+            Radian Design lahir dari masalah nyata saat membangun UI bersama coding agent: AI bergerak cepat, tetapi tanpa kontrak visual terstruktur, tampilan antarhalaman mudah tidak konsisten. Dengan menggabungkan matematika OKLCH, kanvas specimen, dan ekspor lokal, semua tetap cepat, terbuka, dan berjalan di mesin Anda sendiri.
+          </p>
+          <ul>
+            <li><strong>Homepage:</strong> <a href="https://design.radian.web.id">https://design.radian.web.id</a></li>
+            <li><strong>Repository:</strong> <a href="https://github.com/radianapp/design.git" target="_blank" rel="noopener">https://github.com/radianapp/design.git</a></li>
+            <li><strong>Issues &amp; Kontak:</strong> <a href="https://github.com/radianapp/design/issues" target="_blank" rel="noopener">https://github.com/radianapp/design/issues</a></li>
+          </ul>
+        </div>
+
+        <div id="tab-privacy" class="hidden">
+          <span class="badge badge-green">100% Local-First</span>
+          <h3 data-i18n="priv_h">Tanpa Telemetri &amp; Tanpa Cloud Wajib</h3>
+          <p class="muted" data-i18n="priv_p">
+            Radian Design tidak mengumpulkan analitik penggunaan, tidak memerlukan akun, dan tidak mengunggah file <code>DESIGN.md</code> atau screenshot Anda ke server mana pun milik Radian. Konfigurasi BYOK hanya disimpan lokal di komputer Anda dan hanya dikirim ke provider AI yang Anda pilih.
+          </p>
+        </div>
+
+        <div id="tab-terms" class="hidden">
+          <span class="badge">MIT License</span>
+          <h3 data-i18n="terms_h">Lisensi Terbuka</h3>
+          <p class="muted" data-i18n="terms_p">
+            Perangkat lunak ini dirilis di bawah lisensi MIT. Anda bebas menggunakan, memodifikasi, dan mendistribusikan untuk proyek pribadi maupun komersial. Saat mengekstrak inspirasi dari tangkapan layar, pastikan Anda memiliki hak atas gambar referensi tersebut.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Radian Design</strong> • MIT License • <a href="https://design.radian.web.id">design.radian.web.id</a>
+      </div>
+      <div class="footer-links">
+        <a href="#install" data-i18n="nav_install">Instalasi</a>
+        <a href="#how" data-i18n="nav_how">Cara Pakai</a>
+        <a href="#features" data-i18n="nav_features">Fitur</a>
+        <a href="https://github.com/radianapp/design.git" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const I18N = {
+      id: {
+        nav_install: "Instalasi",
+        nav_how: "Cara Pakai",
+        nav_features: "Fitur",
+        nav_info: "Tentang & Legal",
+        hero_badge: "Open Source • Lisensi MIT • 100% Local-First",
+        hero_title: "Hentikan AI Slop. Beri Coding Agent Anda Kontrak Visual Nyata.",
+        hero_lead: "Agen coding AI menulis kode sangat cepat, namun tanpa <code>DESIGN.md</code> yang terstruktur, setiap layar baru mudah melenceng dalam warna, kontras, dan jarak. <strong>Radian Design</strong> mengubah ide warna atau tangkapan layar menjadi palet OKLCH deterministik, mengujinya di 5 specimen UI langsung, lalu mengekspor token bersih—100% lokal di komputer Anda.",
+        cta_install: "Panduan Instalasi",
+        cta_repo: "Lihat Repository",
+        inst_title: "Panduan Instalasi Pemula (Langkah demi Langkah)",
+        inst_sub: "Belum pernah memakai Python atau <code>uv</code>? Ikuti 3 langkah mudah ini di komputer Anda:",
+        inst_s1: "Langkah 1: Pasang <code>uv</code> (pengelola alat Python super cepat, cukup 1x)",
+        inst_s2: "Langkah 2: Clone repositori & pasang lewat <code>uv tool</code>",
+        inst_s3: "Langkah 3: Jalankan Studio di browser Anda",
+        how_title: "Cara Penggunaan (3 Langkah Sederhana)",
+        how_sub: "Dirancang agar siapa saja—bahkan non-desainer—bisa menyusun aturan UI yang konsisten.",
+        step1_t: "1. Pilih 1 Warna atau Unggah Gambar",
+        step1_d: "Masukkan warna utama atau screenshot referensi. Radian otomatis menghitung palet Light & Dark OKLCH.",
+        step2_t: "2. Pratinjau & Perbaiki Kontras",
+        step2_d: "Uji di 5 layout nyata (SaaS, Data Table, Form, Mobile, E-Commerce) dan perbaiki kontras dengan 1 klik.",
+        step3_t: "3. Ekspor atau Salin AI Prompt",
+        step3_d: "Simpan <code>DESIGN.md</code>, CSS Variables, Tailwind, atau W3C JSON langsung ke folder proyek Anda.",
+        feat_title: "Kenapa Memakai Radian Design?",
+        feat_sub: "Dibuat agar tim developer dan coding agent berbicara dalam kontrak visual yang sama.",
+        f1_t: "Palet OKLCH Deterministik & WCAG AA",
+        f1_d: "Menghasilkan 16 token warna Light & Dark secara matematis dengan verifikasi rasio kontras WCAG 2.1 AA/AAA otomatis.",
+        f2_t: "Ekstraksi Gambar + BYOK / Ollama",
+        f2_d: "Ekstrak warna dominan & rasio area lokal lewat Pillow, lalu perkaya tipografi & aturan komponen lewat Ollama atau API key Anda sendiri.",
+        f3_t: "Google Fonts & Live Web Preview",
+        f3_d: "Coba pasangan font langsung di kanvas dan pratinjau halaman web lengkap sebelum mengekspor ke kode produksi.",
+        f4_t: "Ekspor Multi-Format Siap Pakai",
+        f4_d: "Hasilkan <code>DESIGN.md</code>, <code>theme.css</code>, <code>dasa-ui-tokens.css</code>, <code>tailwind.theme.json</code>, dan <code>tokens.json</code> (W3C DTCG).",
+        tab_about: "Tentang & Kontak",
+        tab_privacy: "Kebijakan Privasi",
+        tab_terms: "Ketentuan Penggunaan",
+        about_h: "Cerita di Balik Radian Design",
+        about_p: "Radian Design lahir dari masalah nyata saat membangun UI bersama coding agent: AI bergerak cepat, tetapi tanpa kontrak visual terstruktur, tampilan antarhalaman mudah tidak konsisten. Dengan menggabungkan matematika OKLCH, kanvas specimen, dan ekspor lokal, semua tetap cepat, terbuka, dan berjalan di mesin Anda sendiri.",
+        priv_h: "Tanpa Telemetri & Tanpa Cloud Wajib",
+        priv_p: "Radian Design tidak mengumpulkan analitik penggunaan, tidak memerlukan akun, dan tidak mengunggah file <code>DESIGN.md</code> atau screenshot Anda ke server mana pun milik Radian. Konfigurasi BYOK hanya disimpan lokal di komputer Anda dan hanya dikirim ke provider AI yang Anda pilih.",
+        terms_h: "Lisensi Terbuka",
+        terms_p: "Perangkat lunak ini dirilis di bawah lisensi MIT. Anda bebas menggunakan, memodifikasi, dan mendistribusikan untuk proyek pribadi maupun komersial. Saat mengekstrak inspirasi dari tangkapan layar, pastikan Anda memiliki hak atas gambar referensi tersebut."
+      },
+      en: {
+        nav_install: "Install",
+        nav_how: "How It Works",
+        nav_features: "Features",
+        nav_info: "About & Legal",
+        hero_badge: "Open Source • MIT License • 100% Local-First",
+        hero_title: "Stop AI Slop. Give Your Coding Agent a Real Visual Contract.",
+        hero_lead: "AI coding agents write fast code, yet without a structured <code>DESIGN.md</code>, every new screen drifts in color, contrast, and spacing. <strong>Radian Design</strong> turns raw hex ideas or screenshots into deterministic OKLCH palettes, stress-tests them across 5 live UI specimens, and exports clean tokens—100% locally on your machine.",
+        cta_install: "Installation Guide",
+        cta_repo: "View Repository",
+        inst_title: "Beginner Installation Guide (Step-by-Step)",
+        inst_sub: "New to Python or <code>uv</code>? Follow these 3 easy steps on your computer:",
+        inst_s1: "Step 1: Install <code>uv</code> (fast Python tool manager, 1x setup)",
+        inst_s2: "Step 2: Clone repository & install via <code>uv tool</code>",
+        inst_s3: "Step 3: Open Studio in your browser",
+        how_title: "How to Use (3 Simple Steps)",
+        how_sub: "Designed so anyone—even non-designers—can build consistent UI rules.",
+        step1_t: "1. Pick 1 Color or Upload Image",
+        step1_d: "Choose a primary color or reference screenshot. Radian automatically builds Light & Dark OKLCH palettes.",
+        step2_t: "2. Preview & Auto-Fix Contrast",
+        step2_d: "Test on 5 real page layouts (SaaS, Data Table, Form, Mobile, E-Commerce) and fix contrast in 1 click.",
+        step3_t: "3. Export or Copy AI Prompt",
+        step3_d: "Save <code>DESIGN.md</code>, CSS Variables, Tailwind, or W3C JSON directly into your project folder.",
+        feat_title: "Why Use Radian Design?",
+        feat_sub: "Built so developers and coding agents speak the exact same visual contract.",
+        f1_t: "Deterministic OKLCH & WCAG AA",
+        f1_d: "Computes 16 Light & Dark color tokens mathematically with automatic WCAG 2.1 AA/AAA contrast verification.",
+        f2_t: "Image Extraction + BYOK / Ollama",
+        f2_d: "Extracts dominant colors & area ratios locally via Pillow, then enriches typography & rules via Ollama or your own API key.",
+        f3_t: "Google Fonts & Live Web Preview",
+        f3_d: "Preview font pairings live on the canvas and inspect a full multi-section website before exporting to production.",
+        f4_t: "Ready-to-Use Multi-Format Export",
+        f4_d: "Generates <code>DESIGN.md</code>, <code>theme.css</code>, <code>dasa-ui-tokens.css</code>, <code>tailwind.theme.json</code>, and <code>tokens.json</code> (W3C DTCG).",
+        tab_about: "About & Contact",
+        tab_privacy: "Privacy Policy",
+        tab_terms: "Terms of Use",
+        about_h: "The Story Behind Radian Design",
+        about_p: "Radian Design was built to solve a practical gap in AI-assisted UI engineering: coding agents move fast, yet without a structured visual contract, screens drift. By combining pure-Python OKLCH math, a live specimen canvas, and local exports, everything stays fast, open, and on your machine.",
+        priv_h: "Zero Telemetry & No Mandatory Cloud",
+        priv_p: "Radian Design does not collect analytics, require accounts, or upload your <code>DESIGN.md</code> files or screenshots to any Radian server. BYOK settings stay local on your machine and are only sent to the AI provider you configure.",
+        terms_h: "Open Source License",
+        terms_p: "Released under the MIT License. You are free to use, modify, and distribute it for personal or commercial projects. When extracting inspiration from screenshots, ensure you have rights to analyze the reference image."
+      }
+    };
+
+    let lang = localStorage.getItem("radian_site_lang") || "id";
+    const applyLang = () => {
+      document.documentElement.lang = lang;
+      document.getElementById("btn-lang").textContent = lang === "id" ? "EN" : "ID";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
+      });
+    };
+    document.getElementById("btn-lang").addEventListener("click", () => {
+      lang = lang === "id" ? "en" : "id";
+      localStorage.setItem("radian_site_lang", lang);
+      applyLang();
+    });
+    applyLang();
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-tab");
+        ["about", "privacy", "terms"].forEach((id) => {
+          document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== target);
+        });
+      });
+    });
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy");
+        await navigator.clipboard.writeText(text);
+        const old = btn.textContent;
+        btn.textContent = "Copied ✓";
+        setTimeout(() => (btn.textContent = old), 1600);
+      });
+    });
+  </script>
+</body>
+</html>

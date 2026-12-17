@@ -80,7 +80,13 @@ class VisionClient:
         return api_key
 
     def _openai_v1_url(self, path: str) -> str:
-        base = self.config.openai_base_url.strip().rstrip("/") or "https://api.openai.com/v1"
+        base = self.config.openai_base_url.strip().rstrip("/")
+        if not base or base == "https://api.openai.com/v1":
+            ollama_url = self.config.ollama_base_url.strip().rstrip("/")
+            if ollama_url and "127.0.0.1" not in ollama_url and "localhost" not in ollama_url:
+                base = ollama_url
+            else:
+                base = "https://api.openai.com/v1"
         if not base.endswith("/v1"):
             base = f"{base}/v1"
         return f"{base}/{path.lstrip('/')}"

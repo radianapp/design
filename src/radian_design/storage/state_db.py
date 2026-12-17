@@ -235,6 +235,12 @@ class StateDB:
                 (cache_key, html, now_iso),
             )
 
+    def delete_recent_project(self, project_id: str) -> bool:
+        """Delete a single project entry from recent_projects history by ID."""
+        with self._connect() as conn:
+            cur = conn.execute("DELETE FROM recent_projects WHERE id = ?", (project_id,))
+            return cur.rowcount > 0
+
     def clear_all(self) -> None:
         """Remove all recent project history and cached extractions/previews."""
         with self._connect() as conn:
