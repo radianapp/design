@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radian Design — Diagram Alur Interaktif (v0.1 &amp; v0.2)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --det-bg: #ecfdf5;
+      --det-border: #10b981;
+      --det-text: #065f46;
+      --ai-bg: #f5f3ff;
+      --ai-border: #8b5cf6;
+      --ai-text: #5b21b6;
+      --ui-bg: #fff7ed;
+      --ui-border: #f97316;
+      --ui-text: #9a3412;
+      --v2-bg: #f8fafc;
+      --v2-border: #64748b;
+      --v2-text: #334155;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: #1e3a8a;
+      --det-bg: #064e3b;
+      --det-border: #34d399;
+      --det-text: #a7f3d0;
+      --ai-bg: #2e1065;
+      --ai-border: #a78bfa;
+      --ai-text: #ddd6fe;
+      --ui-bg: #431407;
+      --ui-border: #fb923c;
+      --ui-text: #fed7aa;
+      --v2-bg: #1e293b;
+      --v2-border: #94a3b8;
+      --v2-text: #cbd5e1;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .title-group p {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button.ctrl-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button.ctrl-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-shape {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .shape-det {
+      background: var(--det-bg);
+      color: var(--det-text);
+      border: 1.5px solid var(--det-border);
+      border-radius: 4px;
+    }
+    .shape-ai {
+      background: var(--ai-bg);
+      color: var(--ai-text);
+      border: 1.5px dashed var(--ai-border);
+      border-radius: 999px;
+    }
+    .shape-ui {
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      border: 1.5px solid var(--ui-border);
+      border-radius: 10px;
+    }
+    .shape-v2 {
+      background: var(--v2-bg);
+      color: var(--v2-text);
+      border: 1.5px dotted var(--v2-border);
+      border-radius: 6px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 24px;
+      padding: 24px;
+      max-width: 1440px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .diagram-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .zone {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .zone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+    .zone-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 0;
+    }
+    .zone-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .node {
+      text-align: left;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: transform 0.14s, box-shadow 0.14s, outline 0.14s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: inherit;
+      width: 100%;
+    }
+    .node:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+    }
+    .node.active {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .node-det {
+      background: var(--det-bg);
+      color: var(--det-text);
+      border: 1.5px solid var(--det-border);
+      border-radius: 6px;
+    }
+    .node-ai {
+      background: var(--ai-bg);
+      color: var(--ai-text);
+      border: 1.5px dashed var(--ai-border);
+      border-radius: 18px;
+    }
+    .node-ui {
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      border: 1.5px solid var(--ui-border);
+      border-radius: 12px;
+    }
+    .node-v2 {
+      background: var(--v2-bg);
+      color: var(--v2-text);
+      border: 1.5px dotted var(--v2-border);
+      border-radius: 8px;
+    }
+
+    .node-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .node-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .node-desc {
+      font-size: 0.8rem;
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    .flow-connector {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 2px 0;
+    }
+    .flow-line {
+      width: 2px;
+      height: 22px;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--accent) 0 6px,
+        transparent 6px 12px
+      );
+      background-size: 2px 24px;
+      animation: flowDown 1.1s linear infinite;
+    }
+    @keyframes flowDown {
+      from { background-position: 0 0; }
+      to { background-position: 0 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-line { animation: none; }
+      .node:hover { transform: none; }
+    }
+
+    aside.detail-panel {
+      position: sticky;
+      top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .detail-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+    .detail-panel h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+    .detail-badge {
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+    .detail-block {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .detail-block h3 {
+      margin: 0 0 4px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .detail-block p, .detail-block ul {
+      margin: 0;
+      font-size: 0.875rem;
+    }
+    .detail-block ul {
+      padding-left: 18px;
+    }
+    .adr-chip {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 6px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+      aside.detail-panel {
+        position: static;
+      }
+    }
+
+    @media print {
+      body { background: #ffffff; color: #000000; }
+      .controls { display: none; }
+      .layout { grid-template-columns: 1fr; }
+      aside.detail-panel { position: static; break-inside: avoid; }
+      .zone { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-group">
+      <h1>Radian Design — Diagram Alur Sistem &amp; Pemisahan Deterministik vs AI</h1>
+      <p>Klik node mana saja untuk melihat aktor, masukan, keluaran, dan keputusan arsitektur terkait.</p>
+    </div>
+    <div class="controls">
+      <button type="button" class="ctrl-btn" id="themeToggle">Mode Gelap</button>
+      <button type="button" class="ctrl-btn" onclick="window.print()">Cetak / PDF</button>
+    </div>
+  </header>
+
+  <div class="legend" aria-label="Legenda tipe komponen">
+    <div class="legend-item">
+      <span class="badge-shape shape-det">[KODE] Deterministik</span>
+      <span>100% Python lokal, tanpa AI, hasil teruji</span>
+    </div>
+    <div class="legend-item">
+      <span class="badge-shape shape-ai">(AI) BYOK / Ollama</span>
+      <span>Vision/LLM opsional, API key lokal user</span>
+    </div>
+    <div class="legend-item">
+      <span class="badge-shape shape-ui">{UI} Interaksi Studio</span>
+      <span>Antarmuka lokal &amp; Static Web Playground</span>
+    </div>
+    <div class="legend-item">
+      <span class="badge-shape shape-v2">[v0.2] Tahap Lanjut</span>
+      <span>Ditunda ke v0.2 sesuai D-05</span>
+    </div>
+  </div>
+
+  <main class="layout">
+    <section class="diagram-col" aria-label="Alur sistem Radian Design">
+
+      <!-- ZONA 1 -->
+      <div class="zone">
+        <div class="zone-header">
+          <h2 class="zone-title">Zona 1 — Pintu Masuk &amp; Ekstraksi</h2>
+          <span class="zone-sub">Cara user memulai DESIGN.md</span>
+        </div>
+        <div class="nodes-grid">
+          <button type="button" class="node node-det active" data-id="scratch-oklch">
+            <div class="node-top"><span>[KODE] v0.1</span><span>From Scratch</span></div>
+            <p class="node-title">Wizard + OKLCH Ramp</p>
+            <p class="node-desc">1 warna primer &rarr; skala warna Light/Dark + cek WCAG otomatis.</p>
+          </button>
+
+          <button type="button" class="node node-det" data-id="import-parser">
+            <div class="node-top"><span>[KODE] v0.1</span><span>Import</span></div>
+            <p class="node-title">Import DESIGN.md &amp; CSS</p>
+            <p class="node-desc">Baca ekspor Google Stitch, Foldline, theme.css, atau W3C tokens.</p>
+          </button>
+
+          <button type="button" class="node node-ai" data-id="image-hybrid">
+            <div class="node-top"><span>(AI) v0.1</span><span>From Image</span></div>
+            <p class="node-title">Image-to-DESIGN.md</p>
+            <p class="node-desc">Pillow ekstrak hex + proporsi area; Vision AI rumuskan gaya.</p>
+          </button>
+
+          <button type="button" class="node node-v2" data-id="repo-url-v2">
+            <div class="node-top"><span>[v0.2]</span><span>Brownfield / Web</span></div>
+            <p class="node-title">Repo Extract &amp; URL</p>
+            <p class="node-desc">Ekstrak token dari codebase lama atau Playwright [web] opsional.</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="flow-connector" aria-hidden="true">
+        <div class="flow-line"></div>
+        <span>Normalisasi ke Canonical Model</span>
+      </div>
+
+      <!-- ZONA 2 -->
+      <div class="zone">
+        <div class="zone-header">
+          <h2 class="zone-title">Zona 2 — Canonical Core &amp; Validasi</h2>
+          <span class="zone-sub">Satu sumber kebenaran di Python (tanpa wajib npx)</span>
+        </div>
+        <div class="nodes-grid">
+          <button type="button" class="node node-det" data-id="canonical-model">
+            <div class="node-top"><span>[KODE] v0.1</span><span>Core Engine</span></div>
+            <p class="node-title">Canonical Pydantic Schema</p>
+            <p class="node-desc">Menjaga struktur token &amp; aturan agar tahan perubahan spec alpha.</p>
+          </button>
+
+          <button type="button" class="node node-det" data-id="linter-wcag">
+            <div class="node-top"><span>[KODE] v0.1</span><span>Quality Gate</span></div>
+            <p class="node-title">Linter &amp; WCAG Auditor</p>
+            <p class="node-desc">Validasi hex/oklch, rasio kontras teks, &amp; kelengkapan section.</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="flow-connector" aria-hidden="true">
+        <div class="flow-line"></div>
+        <span>Kompilasi Live CSS Variables &amp; 2-Way Sync</span>
+      </div>
+
+      <!-- ZONA 3 -->
+      <div class="zone">
+        <div class="zone-header">
+          <h2 class="zone-title">Zona 3 — Visual Specimen Studio</h2>
+          <span class="zone-sub">Menguji rasa visual sebelum masuk ke coding agent</span>
+        </div>
+        <div class="nodes-grid">
+          <button type="button" class="node node-ui" data-id="specimen-canvas">
+            <div class="node-top"><span>{UI} v0.1</span><span>Local Studio</span></div>
+            <p class="node-title">Specimen Canvas</p>
+            <p class="node-desc">Styleguide, SaaS Dashboard, Auth Form, Landing, &amp; E-Commerce.</p>
+          </button>
+
+          <button type="button" class="node node-ui" data-id="stress-toggle">
+            <div class="node-top"><span>{UI} v0.1</span><span>QA Visual</span></div>
+            <p class="node-title">Content Stress-Test</p>
+            <p class="node-desc">Uji teks overflow, empty state, error state, Dark Mode, &amp; 390px.</p>
+          </button>
+
+          <button type="button" class="node node-ui" data-id="static-playground">
+            <div class="node-top"><span>{UI} v0.1</span><span>Web Statis</span></div>
+            <p class="node-title">Static Web Playground</p>
+            <p class="node-desc">Demo browser murni HTML/JS tanpa server AI untuk publik.</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="flow-connector" aria-hidden="true">
+        <div class="flow-line"></div>
+        <span>Ekspor &amp; Sinkronisasi ke Proyek</span>
+      </div>
+
+      <!-- ZONA 4 -->
+      <div class="zone">
+        <div class="zone-header">
+          <h2 class="zone-title">Zona 4 — Output, Proyek &amp; Ekosistem</h2>
+          <span class="zone-sub">Handoff ke kode nyata &amp; penjagaan konsistensi</span>
+        </div>
+        <div class="nodes-grid">
+          <button type="button" class="node node-det" data-id="code-exporters">
+            <div class="node-top"><span>[KODE] v0.1</span><span>Exporters</span></div>
+            <p class="node-title">Multi-Stack Exporter</p>
+            <p class="node-desc">Hasilkan theme.css, tailwind.theme.json, Dasa UI, &amp; W3C tokens.json.</p>
+          </button>
+
+          <button type="button" class="node node-det" data-id="stitch-git-sync">
+            <div class="node-top"><span>[KODE] v0.1</span><span>Handoff</span></div>
+            <p class="node-title">DESIGN.md &amp; Stitch Sync</p>
+            <p class="node-desc">Tulis ke root proyek Git &amp; format siap import ke Google Stitch.</p>
+          </button>
+
+          <button type="button" class="node node-v2" data-id="drift-mcp-v2">
+            <div class="node-top"><span>[v0.2]</span><span>Retention</span></div>
+            <p class="node-title">Drift Audit &amp; Local MCP</p>
+            <p class="node-desc">Scan hex/font liar di repo + MCP server untuk coding agent.</p>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <aside class="detail-panel" id="detailPanel" aria-live="polite">
+      <p class="detail-kicker" id="dKicker">Detail Komponen</p>
+      <h2 id="dTitle">Wizard + OKLCH Ramp</h2>
+      <span class="badge-shape shape-det detail-badge" id="dBadge">[KODE] Deterministik • v0.1</span>
+
+      <div class="detail-block">
+        <h3>Aktor &amp; Mekanisme</h3>
+        <p id="dActor"></p>
+      </div>
+      <div class="detail-block">
+        <h3>Masukan</h3>
+        <p id="dInput"></p>
+      </div>
+      <div class="detail-block">
+        <h3>Keluaran</h3>
+        <p id="dOutput"></p>
+      </div>
+      <div class="detail-block">
+        <h3>Keputusan / ADR Terkait</h3>
+        <div id="dAdr"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const NODES = {
+      "scratch-oklch": {
+        title: "Wizard + OKLCH Ramp",
+        badge: "[KODE] Deterministik • v0.1",
+        badgeClass: "shape-det",
+        actor: "Mesin Python lokal (tanpa AI). Menghitung skala warna secara matematis di ruang warna OKLCH.",
+        input: "1 warna primer, 1 warna netral, pilihan mood/density, dan pasangan font.",
+        output: "12–16 token warna semantik (surface, container, border, on-primary) untuk Light & Dark Mode + skor kontras WCAG.",
+        adrs: ["D-02 Python Core", "D-05 Phased Scope"]
+      },
+      "import-parser": {
+        title: "Import DESIGN.md & CSS",
+        badge: "[KODE] Deterministik • v0.1",
+        badgeClass: "shape-det",
+        actor: "Parser Python (PyYAML + markdown-it-py) + Adapter format eksternal.",
+        input: "File DESIGN.md (Google Stitch / Foldline), theme.css, tailwind.config, atau tokens.json.",
+        output: "Objek Canonical Design System siap edit di Studio & Specimen Canvas.",
+        adrs: ["D-02 Python Core", "D-04 Adapter Pattern"]
+      },
+      "image-hybrid": {
+        title: "Image-to-DESIGN.md (Hybrid)",
+        badge: "(AI) BYOK / Ollama • v0.1",
+        badgeClass: "shape-ai",
+        actor: "Tahap 1: Pillow (deterministik) mengekstrak palet hex & persentase area. Tahap 2: Vision LLM lokal/BYOK user merumuskan tipografi, suasana, dan Do's & Don'ts.",
+        input: "Screenshot website, UI aplikasi, atau desain Figma (.png/.jpg/.webp) + API key lokal user.",
+        output: "Draf DESIGN.md terstruktur (hex akurat dari gambar, bukan tebakan LLM) yang terbuka di editor.",
+        adrs: ["D-03 Local BYOK/Ollama", "D-05 Phased Scope"]
+      },
+      "repo-url-v2": {
+        title: "Repo Extract & URL Extractor",
+        badge: "[v0.2] Tahap Lanjut",
+        badgeClass: "shape-v2",
+        actor: "Scanner AST/regex CSS lokal untuk codebase brownfield, dan ekstra opsional [web] (Playwright) untuk URL.",
+        input: "Path repositori kode existing atau URL website referensi.",
+        output: "Konsolidasi token warna/font aktual menjadi draf DESIGN.md.",
+        adrs: ["D-05 Phased Scope"]
+      },
+      "canonical-model": {
+        title: "Canonical Pydantic Schema",
+        badge: "[KODE] Deterministik • v0.1",
+        badgeClass: "shape-det",
+        actor: "Core Engine Python berbasis Pydantic.",
+        input: "Data terstruktur dari Wizard, Import Parser, atau hasil Image-to-DESIGN.md.",
+        output: "Model internal stabil yang terisolasi dari perubahan spec alpha @google/design.md.",
+        adrs: ["D-04 Adapter Pattern"]
+      },
+      "linter-wcag": {
+        title: "Linter & WCAG Auditor",
+        badge: "[KODE] Deterministik • v0.1",
+        badgeClass: "shape-det",
+        actor: "Validator Python (tanpa wajib npx; opsional bridge --verify-upstream).",
+        input: "Canonical Model atau file DESIGN.md.",
+        output: "Daftar error/peringatan (format warna invalid, section kosong, rasio kontras teks < 4.5:1).",
+        adrs: ["D-02 Python Core", "D-04 Adapter Pattern"]
+      },
+      "specimen-canvas": {
+        title: "Specimen Canvas",
+        badge: "{UI} Interaksi Studio • v0.1",
+        badgeClass: "shape-ui",
+        actor: "Local Web Studio (127.0.0.1 / pywebview) merender template HTML/CSS yang terikat ke CSS Variables live.",
+        input: "Token aktif dari Canonical Model secara real-time.",
+        output: "Preview nyata: Token Sheet, SaaS Dashboard, Auth & Form, Landing Page, dan E-Commerce.",
+        adrs: ["D-01 Standalone Studio", "D-03 Local-First"]
+      },
+      "stress-toggle": {
+        title: "Content Stress-Test",
+        badge: "{UI} Interaksi Studio • v0.1",
+        badgeClass: "shape-ui",
+        actor: "Pengguna menguji ketahanan desain langsung di Specimen Canvas.",
+        input: "Toggle state: Teks Overflow, Empty State, Validation Error, Light/Dark, Desktop 1440px vs Mobile 390px.",
+        output: "Temuan cacat tata letak/kontras sebelum DESIGN.md diserahkan ke coding agent.",
+        adrs: ["D-05 Phased Scope"]
+      },
+      "static-playground": {
+        title: "Static Web Playground",
+        badge: "{UI} Web Statis • v0.1",
+        badgeClass: "shape-ui",
+        actor: "Browser pengguna (100% client-side HTML/JS statis, tanpa server backend/LLM).",
+        input: "Pilihan preset, edit token manual, atau paste DESIGN.md.",
+        output: "Preview Specimen Canvas publik & ekspor CSS/Tailwind instan dengan biaya server Rp0.",
+        adrs: ["D-03 Zero Server Cost"]
+      },
+      "code-exporters": {
+        title: "Multi-Stack Exporter",
+        badge: "[KODE] Deterministik • v0.1",
+        badgeClass: "shape-det",
+        actor: "Serializer Python per target stack.",
+        input: "Canonical Model yang sudah lolos Linter.",
+        output: "theme.css, tailwind.theme.json, token CSS Dasa UI (oklch), dan W3C tokens.json.",
+        adrs: ["D-01 Composable Ecosystem", "D-04 Adapter Pattern"]
+      },
+      "stitch-git-sync": {
+        title: "DESIGN.md & Stitch Sync",
+        badge: "[KODE] Deterministik • v0.1",
+        badgeClass: "shape-det",
+        actor: "File writer lokal & Stitch format serializer.",
+        input: "Canonical Model final.",
+        output: "File DESIGN.md valid di root repositori proyek & siap di-import ke Google Stitch.",
+        adrs: ["D-04 Adapter Pattern"]
+      },
+      "drift-mcp-v2": {
+        title: "Drift Audit & Local MCP",
+        badge: "[v0.2] Tahap Lanjut",
+        badgeClass: "shape-v2",
+        actor: "Scanner repo deterministik + Local MCP Server untuk Claude Code, Cursor, Gemini CLI, & radian-kit.",
+        input: "Kode proyek (.css/.html/.tsx/.dart) + DESIGN.md aktif.",
+        output: "Laporan pelanggaran token (hex/font liar) & context desain live untuk coding agent.",
+        adrs: ["D-01 Composable Ecosystem", "D-05 Phased Scope"]
+      }
+    };
+
+    const buttons = document.querySelectorAll(".node");
+    const dTitle = document.getElementById("dTitle");
+    const dBadge = document.getElementById("dBadge");
+    const dActor = document.getElementById("dActor");
+    const dInput = document.getElementById("dInput");
+    const dOutput = document.getElementById("dOutput");
+    const dAdr = document.getElementById("dAdr");
+
+    function selectNode(id) {
+      const data = NODES[id];
+      if (!data) return;
+      buttons.forEach(b => b.classList.toggle("active", b.dataset.id === id));
+      dTitle.textContent = data.title;
+      dBadge.textContent = data.badge;
+      dBadge.className = "badge-shape detail-badge " + data.badgeClass;
+      dActor.textContent = data.actor;
+      dInput.textContent = data.input;
+      dOutput.textContent = data.output;
+      dAdr.innerHTML = data.adrs.map(a => `<span class="adr-chip">${a}</span>`).join("");
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => selectNode(btn.dataset.id));
+    });
+    selectNode("scratch-oklch");
+
+    const themeToggle = document.getElementById("themeToggle");
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "Mode Terang" : "Mode Gelap";
+      try { localStorage.setItem("radian-design-diagram-theme", theme); } catch (e) {}
+    }
+    try {
+      const saved = localStorage.getItem("radian-design-diagram-theme");
+      if (saved === "dark" || saved === "light") applyTheme(saved);
+    } catch (e) {}
+    themeToggle.addEventListener("click", () => {
+      const curr = document.documentElement.getAttribute("data-theme");
+      applyTheme(curr === "dark" ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>

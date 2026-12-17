@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Radian Design — Studio Workspace | Nusantara Cloud</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#086AD8",
+            "background-light": "#f5f7f8",
+            "background-dark": "#101822",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --rd-primary: #086AD8;
+      --rd-neutral: #64748B;
+      --rd-radius-base: 8px;
+      --rd-radius-card: 12px;
+      --rd-radius-btn: 8px;
+    }
+    body {
+      font-family: 'Public Sans', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .specimen-primary-bg {
+      background-color: var(--rd-primary);
+    }
+    .specimen-primary-text {
+      color: var(--rd-primary);
+    }
+    .specimen-card {
+      border-radius: var(--rd-radius-card);
+    }
+    .specimen-btn {
+      border-radius: var(--rd-radius-btn);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-slate-900 antialiased h-screen flex flex-col overflow-hidden">
+<header class="bg-white/95 backdrop-blur-md shadow-sm z-30 shrink-0">
+<div class="flex justify-between items-center w-full px-6 h-16">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white shadow-sm">
+<span class="material-symbols-outlined text-[20px]">deployed_code</span>
+</div>
+<span class="text-xl font-display font-bold tracking-tight text-slate-900">Radian Design</span>
+</div>
+<span class="text-slate-300 font-light">/</span>
+<div class="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-background-light">
+<span class="material-symbols-outlined text-[16px] text-primary">cloud_queue</span>
+<span class="text-sm font-semibold text-slate-800">Nusantara Cloud</span>
+<span class="text-xs font-mono-code text-slate-500">v2.4</span>
+</div>
+<div class="hidden lg:flex items-center gap-2 ml-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-medium">
+<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+<span>0 Errors • 1 Warning</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-background-light text-slate-600 text-xs font-mono-code">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span>127.0.0.1</span>
+</div>
+<button class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-background-light hover:bg-slate-200/70 text-slate-700 text-xs font-medium transition-colors" id="preview-theme-toggle" title="Toggle Preview Surface" type="button">
+<span class="material-symbols-outlined text-[16px]" id="theme-icon">light_mode</span>
+<span id="theme-label">Light</span>
+</button>
+<button class="p-2 rounded-lg text-slate-600 hover:bg-background-light hover:text-slate-900 transition-colors" title="Settings" type="button">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-semibold shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span>Export &amp; Sync</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 flex overflow-hidden">
+<aside class="w-[400px] shrink-0 bg-white shadow-sm z-20 flex flex-col overflow-hidden">
+<div class="p-4 pb-3 bg-white shrink-0">
+<div class="grid grid-cols-2 p-1 rounded-lg bg-background-light">
+<button class="py-1.5 px-3 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all" id="tab-visual" type="button">
+            Visual Tokens
+          </button>
+<button class="py-1.5 px-3 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all" id="tab-yaml" type="button">
+            Markdown / YAML
+          </button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-5 pb-6 space-y-6" id="panel-visual">
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="text-xs font-bold tracking-wide text-slate-500 uppercase">Color Tokens</h2>
+<button class="flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary/80 transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+<span>Generate OKLCH Ramp</span>
+</button>
+</div>
+<div class="p-3 rounded-xl bg-background-light space-y-3">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<input class="w-9 h-9 rounded-lg border-0 p-0 cursor-pointer bg-transparent" id="input-primary-color" type="color" value="#086AD8"/>
+<div>
+<div class="text-sm font-semibold text-slate-900">Primary</div>
+<div class="text-[11px] font-mono-code text-slate-500">oklch(0.54 0.19 256)</div>
+</div>
+</div>
+<span class="px-2 py-1 rounded bg-white text-xs font-mono-code font-medium text-slate-700 shadow-sm" id="hex-primary-label">#086AD8</span>
+</div>
+<div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-200/70">
+<div class="flex items-center gap-3">
+<input class="w-9 h-9 rounded-lg border-0 p-0 cursor-pointer bg-transparent" id="input-neutral-color" type="color" value="#64748B"/>
+<div>
+<div class="text-sm font-semibold text-slate-900">Neutral</div>
+<div class="text-[11px] font-mono-code text-slate-500">oklch(0.55 0.02 257)</div>
+</div>
+</div>
+<span class="px-2 py-1 rounded bg-white text-xs font-mono-code font-medium text-slate-700 shadow-sm" id="hex-neutral-label">#64748B</span>
+</div>
+</div>
+</section>
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="text-xs font-bold tracking-wide text-slate-500 uppercase">WCAG Contrast Pairs</h2>
+<button class="flex items-center gap-1 px-2 py-1 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition-colors" id="btn-autofix" type="button">
+<span class="material-symbols-outlined text-[14px]">build</span>
+<span>Auto-Fix Lightness</span>
+</button>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-background-light">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-md bg-primary text-white flex items-center justify-center text-xs font-bold">Aa</div>
+<div>
+<div class="text-xs font-semibold text-slate-800">On-Primary / Primary</div>
+<div class="text-[11px] text-slate-500">#FFFFFF on #086AD8</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">AAA 7.2:1</span>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-background-light">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-md bg-white text-slate-900 border border-slate-200 flex items-center justify-center text-xs font-bold">Aa</div>
+<div>
+<div class="text-xs font-semibold text-slate-800">On-Surface / Surface</div>
+<div class="text-[11px] text-slate-500">#0F172A on #F5F7F8</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">AA 4.8:1</span>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-amber-50/70" id="wcag-fail-row">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-md bg-white text-slate-400 border border-slate-200 flex items-center justify-center text-xs font-bold">Aa</div>
+<div>
+<div class="text-xs font-semibold text-slate-800">Muted / Surface</div>
+<div class="text-[11px] text-slate-500">#94A3B8 on #F5F7F8</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold" id="wcag-fail-badge">Fail 2.9:1</span>
+</div>
+</div>
+</section>
+<section class="space-y-3">
+<h2 class="text-xs font-bold tracking-wide text-slate-500 uppercase">Typography Scale</h2>
+<div class="p-3 rounded-xl bg-background-light space-y-3">
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-[11px] font-medium text-slate-600 mb-1">Base Size</label>
+<select class="w-full rounded-lg border-slate-200 bg-white text-xs font-medium text-slate-800 py-1.5">
+<option selected="">16px (1rem)</option>
+<option>15px (0.9375rem)</option>
+<option>14px (0.875rem)</option>
+</select>
+</div>
+<div>
+<label class="block text-[11px] font-medium text-slate-600 mb-1">Scale Ratio</label>
+<select class="w-full rounded-lg border-slate-200 bg-white text-xs font-medium text-slate-800 py-1.5">
+<option selected="">1.25 Major Third</option>
+<option>1.20 Minor Third</option>
+<option>1.333 Perfect Fourth</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-medium text-slate-600 mb-1">Font Family Pairing</label>
+<select class="w-full rounded-lg border-slate-200 bg-white text-xs font-medium text-slate-800 py-1.5">
+<option selected="">Public Sans + JetBrains Mono</option>
+<option>Inter + Fira Code</option>
+<option>Plus Jakarta Sans + IBM Plex Mono</option>
+</select>
+</div>
+</div>
+</section>
+<section class="space-y-3">
+<h2 class="text-xs font-bold tracking-wide text-slate-500 uppercase">Border Radius</h2>
+<div class="p-3 rounded-xl bg-background-light space-y-3">
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="font-medium text-slate-700">Base Radius</span>
+<span class="font-mono-code text-slate-600" id="radius-base-val">8px</span>
+</div>
+<input class="w-full accent-primary cursor-pointer" id="slider-radius-base" max="20" min="0" type="range" value="8"/>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="font-medium text-slate-700">Card Radius</span>
+<span class="font-mono-code text-slate-600" id="radius-card-val">12px</span>
+</div>
+<input class="w-full accent-primary cursor-pointer" id="slider-radius-card" max="24" min="0" type="range" value="12"/>
+</div>
+</div>
+</section>
+</div>
+<div class="hidden flex-1 overflow-y-auto px-5 pb-6" id="panel-yaml">
+<div class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono-code leading-relaxed overflow-x-auto">
+<pre># Nusantara Cloud Design Tokens
+# Generated by Radian Design v2.4
+
+colors:
+  primary: "#086AD8" # oklch(0.54 0.19 256)
+  neutral: "#64748B" # oklch(0.55 0.02 257)
+  surface: "#F5F7F8"
+
+typography:
+  display: "Public Sans"
+  mono: "JetBrains Mono"
+  base_size: "16px"
+  scale_ratio: 1.25
+
+radius:
+  base: "8px"
+  card: "12px"
+  button: "8px"</pre>
+</div>
+</div>
+</aside>
+<section class="flex-1 flex flex-col bg-background-light overflow-hidden">
+<div class="px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
+<div class="flex items-center gap-1 p-1 rounded-lg bg-white shadow-sm">
+<button class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-background-light transition-colors" type="button">Token Sheet</button>
+<button class="px-3 py-1.5 rounded-md text-xs font-semibold bg-primary text-white shadow-sm" type="button">SaaS Dashboard</button>
+<button class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-background-light transition-colors" type="button">Auth &amp; Form</button>
+<button class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-background-light transition-colors" type="button">Landing Page</button>
+<button class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-background-light transition-colors" type="button">E-Commerce</button>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 p-1 rounded-lg bg-white shadow-sm" id="stress-toggles">
+<button class="stress-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white" data-stress="normal" type="button">Normal</button>
+<button class="stress-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900" data-stress="overflow" type="button">Long Overflow</button>
+<button class="stress-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900" data-stress="empty" type="button">Empty State</button>
+<button class="stress-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900" data-stress="error" type="button">Error State</button>
+</div>
+<div class="flex items-center gap-1 p-1 rounded-lg bg-white shadow-sm">
+<button class="flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-background-light text-slate-900" id="vp-desktop" type="button">
+<span class="material-symbols-outlined text-[15px]">desktop_windows</span>
+<span>1440px</span>
+</button>
+<button class="flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900" id="vp-mobile" type="button">
+<span class="material-symbols-outlined text-[15px]">smartphone</span>
+<span>390px</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-auto px-6 pb-6 flex justify-center items-start">
+<div class="w-full max-w-[1440px] bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 flex min-h-[640px]" id="preview-frame">
+<nav class="w-56 shrink-0 bg-slate-50 p-4 flex flex-col justify-between" id="specimen-sidebar">
+<div class="space-y-6">
+<div class="flex items-center gap-2.5 px-2">
+<div class="w-7 h-7 rounded-lg specimen-primary-bg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[16px]">cloud</span>
+</div>
+<span class="font-bold text-sm text-slate-900">Nusantara Cloud</span>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-lg specimen-primary-bg text-white text-xs font-semibold" href="#">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-200/60 text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">memory</span>
+<span>Compute</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-200/60 text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">database</span>
+<span>Storage</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-200/60 text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span>Billing</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-200/60 text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Settings</span>
+</a>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-white shadow-sm">
+<div class="text-[11px] font-semibold text-slate-800">Jakarta Region (ap-southeast-3)</div>
+<div class="text-[10px] text-emerald-600 font-medium mt-0.5 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                All systems operational
+              </div>
+</div>
+</nav>
+<div class="flex-1 p-6 space-y-6 overflow-x-auto bg-white">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div>
+<h1 class="text-xl font-bold text-slate-900">Cluster Overview</h1>
+<p class="text-xs text-slate-500 mt-0.5">Real-time telemetry across Nusantara Cloud production nodes</p>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="specimen-btn px-3.5 py-2 text-xs font-semibold text-slate-700 bg-background-light hover:bg-slate-200/70 transition-colors" type="button">
+                  Download Report
+                </button>
+<button class="specimen-btn specimen-primary-bg px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:opacity-90 transition-opacity flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Deploy Cluster</span>
+</button>
+</div>
+</div>
+<div class="hidden p-3.5 rounded-lg bg-rose-50 text-rose-800 text-xs font-medium flex items-center justify-between" id="specimen-error-banner">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-rose-600">error</span>
+<span>Telemetry sync failed for <strong>nusantara-edge-sby-03</strong>. Retrying connection in 15s.</span>
+</div>
+<button class="font-semibold underline" type="button">Retry Now</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="specimen-card p-4 bg-background-light">
+<div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+<span>Active Instances</span>
+<span class="material-symbols-outlined text-[18px] specimen-primary-text">dns</span>
+</div>
+<div class="text-2xl font-bold text-slate-900 mt-2">128</div>
+<div class="text-[11px] text-emerald-600 font-semibold mt-1">+12.4% vs last month</div>
+</div>
+<div class="specimen-card p-4 bg-background-light">
+<div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+<span>Monthly Spend</span>
+<span class="material-symbols-outlined text-[18px] specimen-primary-text">payments</span>
+</div>
+<div class="text-2xl font-bold text-slate-900 mt-2">$4,820</div>
+<div class="text-[11px] text-slate-500 font-medium mt-1">68% of $7,000 budget</div>
+</div>
+<div class="specimen-card p-4 bg-background-light">
+<div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+<span>API Latency</span>
+<span class="material-symbols-outlined text-[18px] specimen-primary-text">speed</span>
+</div>
+<div class="text-2xl font-bold text-slate-900 mt-2">18.4 ms</div>
+<div class="text-[11px] text-emerald-600 font-semibold mt-1">-3.1 ms improvement</div>
+</div>
+<div class="specimen-card p-4 bg-background-light">
+<div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+<span>Uptime (30d)</span>
+<span class="material-symbols-outlined text-[18px] specimen-primary-text">verified</span>
+</div>
+<div class="text-2xl font-bold text-slate-900 mt-2">99.98%</div>
+<div class="text-[11px] text-slate-500 font-medium mt-1">SLA Target: 99.95%</div>
+</div>
+</div>
+<div class="specimen-card bg-background-light overflow-hidden" id="specimen-table-container">
+<div class="px-4 py-3 flex items-center justify-between">
+<h2 class="text-sm font-bold text-slate-900">Production Clusters</h2>
+<span class="text-xs text-slate-500">Showing 4 of 4 clusters</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider bg-slate-200/50">
+<th class="py-2.5 px-4">Cluster Name</th>
+<th class="py-2.5 px-4">Region</th>
+<th class="py-2.5 px-4">Status</th>
+<th class="py-2.5 px-4">CPU Load</th>
+<th class="py-2.5 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200/60 text-xs bg-white">
+<tr>
+<td class="py-3 px-4 font-semibold text-slate-900 cluster-name">nusantara-prod-jkt-01</td>
+<td class="py-3 px-4 text-slate-600">ap-southeast-3 (Jakarta)</td>
+<td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Healthy</span></td>
+<td class="py-3 px-4 font-mono-code text-slate-700">42%</td>
+<td class="py-3 px-4 text-right"><a class="specimen-primary-text font-semibold hover:underline" href="#">Inspect</a></td>
+</tr>
+<tr>
+<td class="py-3 px-4 font-semibold text-slate-900 cluster-name">nusantara-db-sgp-02</td>
+<td class="py-3 px-4 text-slate-600">ap-southeast-1 (Singapore)</td>
+<td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Healthy</span></td>
+<td class="py-3 px-4 font-mono-code text-slate-700">61%</td>
+<td class="py-3 px-4 text-right"><a class="specimen-primary-text font-semibold hover:underline" href="#">Inspect</a></td>
+</tr>
+<tr>
+<td class="py-3 px-4 font-semibold text-slate-900 cluster-name">nusantara-edge-sby-03</td>
+<td class="py-3 px-4 text-slate-600">ap-southeast-3b (Surabaya)</td>
+<td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">Degraded</span></td>
+<td class="py-3 px-4 font-mono-code text-slate-700">89%</td>
+<td class="py-3 px-4 text-right"><a class="specimen-primary-text font-semibold hover:underline" href="#">Inspect</a></td>
+</tr>
+<tr>
+<td class="py-3 px-4 font-semibold text-slate-900 cluster-name">nusantara-ml-jkt-04</td>
+<td class="py-3 px-4 text-slate-600">ap-southeast-3 (Jakarta)</td>
+<td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Healthy</span></td>
+<td class="py-3 px-4 font-mono-code text-slate-700">27%</td>
+<td class="py-3 px-4 text-right"><a class="specimen-primary-text font-semibold hover:underline" href="#">Inspect</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="hidden specimen-card bg-background-light p-10 text-center space-y-3" id="specimen-empty-state">
+<div class="w-12 h-12 rounded-full bg-white shadow-sm mx-auto flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-[24px]">cloud_off</span>
+</div>
+<div class="text-sm font-bold text-slate-900">No active clusters found</div>
+<p class="text-xs text-slate-500 max-w-xs mx-auto">Deploy your first Nusantara Cloud cluster to start monitoring real-time compute and latency metrics.</p>
+<button class="specimen-btn specimen-primary-bg px-4 py-2 text-xs font-semibold text-white" type="button">Deploy Cluster</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+    const tabVisual = document.getElementById('tab-visual');
+    const tabYaml = document.getElementById('tab-yaml');
+    const panelVisual = document.getElementById('panel-visual');
+    const panelYaml = document.getElementById('panel-yaml');
+
+    tabVisual.addEventListener('click', () => {
+      panelVisual.classList.remove('hidden');
+      panelYaml.classList.add('hidden');
+      tabVisual.className = 'py-1.5 px-3 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all';
+      tabYaml.className = 'py-1.5 px-3 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all';
+    });
+
+    tabYaml.addEventListener('click', () => {
+      panelYaml.classList.remove('hidden');
+      panelVisual.classList.add('hidden');
+      tabYaml.className = 'py-1.5 px-3 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all';
+      tabVisual.className = 'py-1.5 px-3 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all';
+    });
+
+    const inputPrimary = document.getElementById('input-primary-color');
+    const hexPrimaryLabel = document.getElementById('hex-primary-label');
+    inputPrimary.addEventListener('input', (e) => {
+      const val = e.target.value.toUpperCase();
+      hexPrimaryLabel.textContent = val;
+      document.documentElement.style.setProperty('--rd-primary', val);
+    });
+
+    const sliderRadiusBase = document.getElementById('slider-radius-base');
+    const radiusBaseVal = document.getElementById('radius-base-val');
+    sliderRadiusBase.addEventListener('input', (e) => {
+      const val = e.target.value + 'px';
+      radiusBaseVal.textContent = val;
+      document.documentElement.style.setProperty('--rd-radius-btn', val);
+    });
+
+    const sliderRadiusCard = document.getElementById('slider-radius-card');
+    const radiusCardVal = document.getElementById('radius-card-val');
+    sliderRadiusCard.addEventListener('input', (e) => {
+      const val = e.target.value + 'px';
+      radiusCardVal.textContent = val;
+      document.documentElement.style.setProperty('--rd-radius-card', val);
+    });
+
+    const btnAutofix = document.getElementById('btn-autofix');
+    const wcagFailRow = document.getElementById('wcag-fail-row');
+    const wcagFailBadge = document.getElementById('wcag-fail-badge');
+    btnAutofix.addEventListener('click', () => {
+      wcagFailRow.className = 'flex items-center justify-between p-2.5 rounded-lg bg-background-light';
+      wcagFailBadge.className = 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold';
+      wcagFailBadge.textContent = 'AA 4.6:1';
+    });
+
+    const vpDesktop = document.getElementById('vp-desktop');
+    const vpMobile = document.getElementById('vp-mobile');
+    const previewFrame = document.getElementById('preview-frame');
+    const specimenSidebar = document.getElementById('specimen-sidebar');
+
+    vpDesktop.addEventListener('click', () => {
+      previewFrame.classList.remove('max-w-[390px]');
+      previewFrame.classList.add('max-w-[1440px]');
+      specimenSidebar.classList.remove('hidden');
+      vpDesktop.className = 'flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-background-light text-slate-900';
+      vpMobile.className = 'flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900';
+    });
+
+    vpMobile.addEventListener('click', () => {
+      previewFrame.classList.remove('max-w-[1440px]');
+      previewFrame.classList.add('max-w-[390px]');
+      specimenSidebar.classList.add('hidden');
+      vpMobile.className = 'flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-background-light text-slate-900';
+      vpDesktop.className = 'flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900';
+    });
+
+    const stressBtns = document.querySelectorAll('.stress-btn');
+    const tableContainer = document.getElementById('specimen-table-container');
+    const emptyState = document.getElementById('specimen-empty-state');
+    const errorBanner = document.getElementById('specimen-error-banner');
+    const clusterNames = document.querySelectorAll('.cluster-name');
+    const defaultNames = ['nusantara-prod-jkt-01', 'nusantara-db-sgp-02', 'nusantara-edge-sby-03', 'nusantara-ml-jkt-04'];
+
+    stressBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        stressBtns.forEach(b => b.className = 'stress-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900');
+        btn.className = 'stress-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white';
+
+        const mode = btn.dataset.stress;
+        errorBanner.classList.add('hidden');
+        emptyState.classList.add('hidden');
+        tableContainer.classList.remove('hidden');
+        clusterNames.forEach((el, i) => el.textContent = defaultNames[i]);
+
+        if (mode === 'overflow') {
+          clusterNames.forEach((el, i) => {
+            el.textContent = defaultNames[i] + '-enterprise-multi-region-failover-node-alpha-99';
+          });
+        } else if (mode === 'empty') {
+          tableContainer.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+        } else if (mode === 'error') {
+          errorBanner.classList.remove('hidden');
+        }
+      });
+    });
+  </script>
+</body></html>

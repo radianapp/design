@@ -1,0 +1,28 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+
+# Secrets & local environment (never commit)
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# RAKIT local workspace & test artifacts (never commit workspace.json/tokens)
+.rakit/
+test-results/
+*.mp4
+*.webm
+
+# OS / Editor
+.DS_Store
+Thumbs.db

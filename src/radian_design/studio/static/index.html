@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radian Design — Local Studio</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/studio.css?v=14">
+  <link id="radian-google-fonts" rel="stylesheet" href="">
+</head>
+<body>
+  <!-- Global Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-home" class="brand-btn" type="button" title="Back to Start Hub">
+        <img src="/static/favicon.svg" alt="Radian Design" class="brand-logo">
+        <span class="brand-name">Radian Design</span>
+      </button>
+      <span class="status-pill local-badge">
+        <span class="dot dot-green"></span> 127.0.0.1
+      </span>
+      <span id="workspace-project-name" class="project-pill hidden"></span>
+    </div>
+
+    <div id="workspace-topbar-actions" class="topbar-right hidden">
+      <span id="lint-status-pill" class="status-pill">0 Errors • 0 Warnings</span>
+      <button id="btn-theme-toggle" class="btn btn-secondary btn-sm" type="button">
+        Dark Mode
+      </button>
+      <button id="btn-live-preview" class="btn btn-secondary btn-sm" type="button">
+        Live Preview
+      </button>
+      <button id="btn-copy-prompt" class="btn btn-secondary btn-sm" type="button">
+        Copy AI Prompt
+      </button>
+      <button id="btn-open-export" class="btn btn-primary btn-sm" type="button">
+        Export &amp; Sync
+      </button>
+    </div>
+
+    <div id="hub-topbar-actions" class="topbar-right">
+      <nav class="hub-nav">
+        <a href="#about" id="nav-about">About &amp; Contact</a>
+        <a href="#privacy" id="nav-privacy">Privacy</a>
+        <a href="#terms" id="nav-terms">Terms</a>
+        <a href="https://github.com/radianapp/design.git" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <button id="btn-open-settings" class="btn btn-secondary btn-sm" type="button">
+        Settings (BYOK / Ollama)
+      </button>
+      <button id="btn-open-create-top" class="btn btn-primary btn-sm" type="button">
+        + Create DESIGN.md
+      </button>
+    </div>
+  </header>
+
+  <!-- Global Feedback Banner (Loading / Error) -->
+  <div id="global-banner" class="banner hidden" role="status"></div>
+
+  <!-- SCR-01: Start / Import Hub (Story-First Open Source Landing) -->
+  <main id="scr-hub" class="hub-container">
+    <section class="hero-landing">
+      <span class="badge badge-blue">Open Source • MIT License • Local-First</span>
+      <h1>Stop AI Slop. Give Your Coding Agent a Real Visual Contract.</h1>
+      <p class="hero-lead">
+        AI coding agents write fast code, yet without a structured <code>DESIGN.md</code>, every new
+        screen drifts in color, contrast, and spacing. <strong>Radian Design</strong> turns raw hex
+        ideas or screenshots into deterministic OKLCH palettes, stress-tests them across 5 live UI
+        specimens, and exports clean tokens—100% locally on your machine.
+      </p>
+      <div class="hero-cta-row">
+        <button id="btn-hero-create" class="btn btn-primary" type="button">
+          Create DESIGN.md
+        </button>
+        <a class="btn btn-secondary" href="#preset-section">Explore Presets</a>
+        <code class="cli-pill">uv tool install radian-design</code>
+      </div>
+    </section>
+
+    <section class="entry-grid" aria-label="Entry points">
+      <article class="card entry-card">
+        <div class="card-head">
+          <span class="badge badge-blue">Deterministik</span>
+          <h2>New from Scratch + OKLCH</h2>
+          <p>Start with 1 primary and 1 neutral color. Compute 16 accessible Light &amp; Dark tokens in &lt; 100 ms.</p>
+        </div>
+        <button class="btn btn-primary open-create-tab" data-create-tab="scratch" type="button">
+          Open OKLCH Wizard
+        </button>
+      </article>
+
+      <article class="card entry-card">
+        <div class="card-head">
+          <span class="badge badge-slate">Adapter</span>
+          <h2>Import DESIGN.md / Code</h2>
+          <p>Load an existing <code>DESIGN.md</code>, <code>theme.css</code>, or W3C <code>tokens.json</code> to audit &amp; preview.</p>
+        </div>
+        <button class="btn btn-secondary open-create-tab" data-create-tab="import" type="button">
+          Import File or Path
+        </button>
+      </article>
+
+      <article class="card entry-card">
+        <div class="card-head">
+          <span class="badge badge-amber">Pillow + BYOK/Ollama</span>
+          <h2>Extract from Image</h2>
+          <p>Extract dominant hex &amp; area ratios via Pillow, then enrich typography &amp; rules via Vision AI.</p>
+        </div>
+        <button class="btn btn-secondary open-create-tab" data-create-tab="extract" type="button">
+          Upload Screenshot
+        </button>
+      </article>
+    </section>
+
+    <!-- Rich Visual Preset Gallery -->
+    <section id="preset-section" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Curated Visual Presets</h2>
+          <p class="muted">Live miniature previews — click any preset to inspect and customize in Studio.</p>
+        </div>
+      </div>
+      <div id="preset-gallery" class="preset-grid"></div>
+    </section>
+
+    <!-- Recent Projects -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Recent Local Projects</h2>
+      </div>
+      <div id="recent-projects-container" class="card table-card"></div>
+    </section>
+
+    <footer class="hub-footer">
+      <div>
+        <strong>Radian Design</strong> • Open Source (MIT License) •
+        <a href="https://design.radian.web.id" target="_blank" rel="noopener">design.radian.web.id</a>
+      </div>
+      <div class="hub-footer-links">
+        <a href="#about" id="ft-about">About &amp; Contact</a>
+        <a href="#privacy" id="ft-privacy">Privacy</a>
+        <a href="#terms" id="ft-terms">Terms</a>
+        <a href="https://github.com/radianapp/design.git" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Info Pages: About & Contact, Privacy, Terms -->
+  <main id="scr-info" class="hub-container hidden">
+    <div style="margin-bottom:18px;">
+      <button id="btn-info-back" class="btn btn-secondary btn-sm" type="button">← Back to Home</button>
+    </div>
+    <article id="info-about" class="card info-article hidden">
+      <span class="badge badge-blue">About &amp; Contact</span>
+      <h1>The Story Behind Radian Design</h1>
+      <p>
+        Radian Design was built to solve a practical gap in AI-assisted UI engineering: coding agents
+        move fast, but without a visual, WCAG-verified contract, interfaces drift across pages.
+      </p>
+      <p>
+        By combining pure-Python OKLCH math, a live 5-case Specimen Canvas, and multi-stack exporters
+        with zero mandatory cloud backend, Radian Design keeps design systems fast, open, and local-first.
+      </p>
+      <h3>Links &amp; Community</h3>
+      <ul>
+        <li><strong>Homepage:</strong> <a href="https://design.radian.web.id" target="_blank" rel="noopener">https://design.radian.web.id</a></li>
+        <li><strong>Repository:</strong> <a href="https://github.com/radianapp/design.git" target="_blank" rel="noopener">https://github.com/radianapp/design.git</a></li>
+        <li><strong>Issues &amp; Contact:</strong> <a href="https://github.com/radianapp/design/issues" target="_blank" rel="noopener">https://github.com/radianapp/design/issues</a></li>
+        <li><strong>License:</strong> MIT Open Source License</li>
+      </ul>
+    </article>
+
+    <article id="info-privacy" class="card info-article hidden">
+      <span class="badge badge-green">Privacy Policy</span>
+      <h1>100% Local-First &amp; Zero Telemetry</h1>
+      <p>
+        Radian Design does not collect usage analytics, does not require user accounts, and does not
+        upload your <code>DESIGN.md</code> files or screenshots to any Radian-operated cloud server.
+      </p>
+      <ul>
+        <li><strong>BYOK Credentials:</strong> Stored locally in <code>~/.config/radian-design/config.toml</code> (mode <code>0600</code> on POSIX) and never written to Git project folders.</li>
+        <li><strong>Image Extraction:</strong> Uploaded screenshots are processed in memory and discarded immediately; only SHA-256 hashes and hex color arrays are cached in local SQLite (<code>state.db</code>, 30-day TTL).</li>
+      </ul>
+    </article>
+
+    <article id="info-terms" class="card info-article hidden">
+      <span class="badge badge-slate">Terms of Use</span>
+      <h1>MIT License &amp; Responsible Use</h1>
+      <p>
+        Radian Design is free, open-source software released under the <strong>MIT License</strong>.
+        You may use, modify, and distribute it in personal or commercial projects.
+      </p>
+      <ul>
+        <li><strong>Reference Images:</strong> Image-to-<code>DESIGN.md</code> extracts color and proportion abstractions only. Users are responsible for ensuring they have rights to analyze any reference screenshot and comply with font licenses in their own projects.</li>
+        <li><strong>Warranty:</strong> Provided "AS IS", without warranty of any kind, per the MIT License.</li>
+      </ul>
+    </article>
+  </main>
+
+  <!-- Create / Import DESIGN.md Modal Dialog -->
+  <div id="modal-create" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2>Create or Import DESIGN.md</h2>
+        <button id="btn-close-create" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="segmented-tabs">
+        <button class="seg-btn active" data-create-panel="scratch" type="button">From Scratch</button>
+        <button class="seg-btn" data-create-panel="import" type="button">Import File</button>
+        <button class="seg-btn" data-create-panel="extract" type="button">Extract Image</button>
+      </div>
+      <div class="modal-body">
+        <div id="create-panel-scratch" class="form-stack">
+          <label class="field">
+            <span>Project Name</span>
+            <input id="hub-name" type="text" value="Nusantara Cloud" placeholder="My Design System">
+          </label>
+          <div class="color-row">
+            <label class="field">
+              <span>Primary</span>
+              <div class="color-input-wrap">
+                <input id="hub-primary-color" type="color" value="#086AD8">
+                <input id="hub-primary-hex" type="text" value="#086AD8" maxlength="7">
+              </div>
+            </label>
+            <label class="field">
+              <span>Neutral</span>
+              <div class="color-input-wrap">
+                <input id="hub-neutral-color" type="color" value="#64748B">
+                <input id="hub-neutral-hex" type="text" value="#64748B" maxlength="7">
+              </div>
+            </label>
+          </div>
+          <button id="btn-generate-ramp" class="btn btn-primary" type="button">
+            Generate OKLCH Ramp
+          </button>
+        </div>
+
+        <div id="create-panel-import" class="form-stack hidden">
+          <label class="dropzone" for="import-file-input">
+            <input id="import-file-input" type="file" accept=".md,.css,.json">
+            <span>Drop or choose <strong>DESIGN.md</strong>, <strong>theme.css</strong>, or <strong>tokens.json</strong></span>
+          </label>
+          <label class="field">
+            <span>Or open local file path</span>
+            <input id="import-local-path" type="text" placeholder="e.g. ./DESIGN.md">
+          </label>
+          <button id="btn-import-path" class="btn btn-primary" type="button">Open File</button>
+        </div>
+
+        <div id="create-panel-extract" class="form-stack hidden">
+          <label class="dropzone" for="extract-image-input">
+            <input id="extract-image-input" type="file" accept="image/png,image/jpeg,image/webp">
+            <span>Upload UI screenshot (<strong>PNG / JPG / WebP</strong>)</span>
+          </label>
+          <p class="legal-note">
+            Extracts color &amp; proportion abstractions only. Ensure you have rights to analyze the reference image.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCR-02: Studio Workspace -->
+  <main id="scr-workspace" class="workspace hidden">
+    <div class="mobile-pane-tabs">
+      <button id="tab-mobile-editor" class="tab-btn active" type="button">Editor</button>
+      <button id="tab-mobile-canvas" class="tab-btn" type="button">Specimen Canvas</button>
+    </div>
+
+    <div class="workspace-split">
+      <!-- Left Editor Panel -->
+      <aside id="editor-pane" class="editor-pane">
+        <div class="segmented-tabs">
+          <button id="tab-visual" class="seg-btn active" type="button">Visual Tokens</button>
+          <button id="tab-markdown" class="seg-btn" type="button">Markdown / YAML</button>
+        </div>
+
+        <div id="panel-visual" class="editor-scroll">
+          <div class="editor-group">
+            <div class="group-header">
+              <h3>Quick OKLCH Ramp</h3>
+              <button id="btn-ws-ramp" class="btn btn-secondary btn-xs" type="button">Regenerate</button>
+            </div>
+            <div class="color-row">
+              <label class="field">
+                <span>Primary</span>
+                <div class="color-input-wrap">
+                  <input id="ws-primary-color" type="color" value="#086AD8">
+                  <input id="ws-primary-hex" type="text" value="#086AD8" maxlength="7">
+                </div>
+              </label>
+              <label class="field">
+                <span>Neutral</span>
+                <div class="color-input-wrap">
+                  <input id="ws-neutral-color" type="color" value="#64748B">
+                  <input id="ws-neutral-hex" type="text" value="#64748B" maxlength="7">
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="editor-group">
+            <div class="group-header">
+              <h3>Semantic Colors (<span id="ws-mode-label">Light</span>)</h3>
+            </div>
+            <div id="semantic-token-list" class="token-grid"></div>
+          </div>
+
+          <div class="editor-group">
+            <div class="group-header">
+              <h3>WCAG 2.1 Contrast Audit</h3>
+              <button id="btn-auto-fix" class="btn btn-primary btn-xs" type="button">
+                Auto-Fix Lightness
+              </button>
+            </div>
+            <div id="wcag-score-list" class="wcag-list"></div>
+          </div>
+
+          <div class="editor-group">
+            <div class="group-header">
+              <h3>Typography &amp; Radius</h3>
+              <button id="btn-fetch-fonts" class="btn btn-secondary btn-xs" type="button">
+                Fetch Google Fonts
+              </button>
+            </div>
+            <span id="ws-fonts-status" class="muted" style="font-size:11px;"></span>
+            <label class="field">
+              <span>Search Google Fonts</span>
+              <input id="ws-font-search" type="text" placeholder="Filter 1,900+ fonts (e.g. Figtree, Lora, Poppins)">
+            </label>
+            <label class="field">
+              <span>Display / Headline Font</span>
+              <select id="ws-font-display"></select>
+            </label>
+            <label class="field">
+              <span>Body / UI Font</span>
+              <select id="ws-font-sans"></select>
+            </label>
+            <label class="field">
+              <span>Border Radius (md): <strong id="ws-radius-label">8px</strong></span>
+              <input id="ws-radius-slider" type="range" min="0" max="24" step="2" value="8">
+            </label>
+            <label class="field">
+              <span>Atmosphere</span>
+              <textarea id="ws-atmosphere" rows="2"></textarea>
+            </label>
+          </div>
+        </div>
+
+        <div id="panel-markdown" class="editor-scroll hidden">
+          <div class="group-header">
+            <h3>2-Way Live Sync (DESIGN.md)</h3>
+            <span id="md-sync-badge" class="muted">Synced</span>
+          </div>
+          <textarea id="ws-markdown-editor" class="code-editor" spellcheck="false"></textarea>
+          <div id="md-diagnostics" class="diagnostics-box"></div>
+        </div>
+      </aside>
+
+      <!-- Right Specimen Canvas Panel -->
+      <section id="canvas-pane" class="canvas-pane">
+        <div class="canvas-toolbar">
+          <div id="case-study-tabs" class="case-tabs">
+            <button class="case-tab active" data-case="token-sheet" type="button">Token Sheet</button>
+            <button class="case-tab" data-case="saas-dashboard" type="button">SaaS Dashboard</button>
+            <button class="case-tab" data-case="auth-form" type="button">Auth &amp; Form</button>
+            <button class="case-tab" data-case="landing-page" type="button">Landing Page</button>
+            <button class="case-tab" data-case="e-commerce" type="button">E-Commerce</button>
+          </div>
+          <div class="canvas-controls">
+            <select id="stress-select" aria-label="Content stress test">
+              <option value="normal">Normal Content</option>
+              <option value="overflow">Long Overflow</option>
+              <option value="empty">Empty State</option>
+              <option value="error">Error State</option>
+            </select>
+            <div class="viewport-toggle">
+              <button id="vp-1440" class="vp-btn active" type="button">1440px</button>
+              <button id="vp-390" class="vp-btn" type="button">390px</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <div id="specimen-frame" class="specimen-frame" data-theme="light"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- SCR-03: Export & Sync Modal -->
+  <div id="modal-export" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2>Export &amp; Sync Design System</h2>
+          <span id="export-readiness-badge" class="badge badge-green">WCAG AA Ready</span>
+        </div>
+        <button id="btn-close-export" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body export-grid">
+        <div class="export-options">
+          <h3>Target Formats</h3>
+          <label class="check-row"><input type="checkbox" name="fmt" value="design-md" checked> <span>DESIGN.md (Stitch &amp; Git)</span></label>
+          <label class="check-row"><input type="checkbox" name="fmt" value="theme.css" checked> <span>theme.css (CSS Variables)</span></label>
+          <label class="check-row"><input type="checkbox" name="fmt" value="dasa-ui" checked> <span>dasa-ui-tokens.css (oklch)</span></label>
+          <label class="check-row"><input type="checkbox" name="fmt" value="tailwind"> <span>tailwind.theme.json</span></label>
+          <label class="check-row"><input type="checkbox" name="fmt" value="tokens.json"> <span>tokens.json (W3C DTCG)</span></label>
+
+          <label class="field" style="margin-top: 12px;">
+            <span>Target Local Directory</span>
+            <input id="export-target-dir" type="text" value=".">
+          </label>
+          <div id="export-result-msg" class="muted"></div>
+        </div>
+        <div class="export-preview">
+          <div class="group-header">
+            <h3>Code Preview</h3>
+            <button id="btn-copy-stitch" class="btn btn-secondary btn-xs" type="button">
+              Copy for Google Stitch
+            </button>
+          </div>
+          <pre id="export-code-preview" class="code-preview"></pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="legal-note">No API keys or secrets will be written to your project folder.</span>
+        <div class="footer-actions">
+          <button id="btn-cancel-export" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="btn-confirm-export" class="btn btn-primary" type="button">
+            Export Selected Files
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal (BYOK / Ollama) -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2>Settings (BYOK / Ollama)</h2>
+        <button id="btn-close-settings" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body form-stack">
+        <label class="field">
+          <span>AI Provider</span>
+          <select id="cfg-provider">
+            <option value="ollama">Ollama (Local)</option>
+            <option value="openai">OpenAI / Compatible (Custom URL, LiteLLM, Ollama /v1)</option>
+            <option value="anthropic">Anthropic (BYOK)</option>
+            <option value="gemini">Google Gemini (BYOK)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Vision Model</span>
+          <input id="cfg-model" type="text" list="cfg-model-list" value="qwen2.5vl">
+          <datalist id="cfg-model-list"></datalist>
+        </label>
+        <label id="cfg-base-url-field" class="field">
+          <span id="cfg-base-url-label">Base URL</span>
+          <input id="cfg-base-url" type="text" value="http://127.0.0.1:11434">
+        </label>
+        <label id="cfg-api-key-field" class="field">
+          <span>API Key (disimpan lokal, tidak pernah masuk ke Git)</span>
+          <div class="color-input-wrap">
+            <input id="cfg-api-key" type="password" autocomplete="off" placeholder="sk-... atau ENV:OPENAI_API_KEY" style="flex:1;">
+            <button id="btn-toggle-key" class="btn btn-secondary btn-xs" type="button">Show</button>
+          </div>
+        </label>
+        <div class="group-header">
+          <button id="btn-test-byok" class="btn btn-secondary btn-sm" type="button">
+            Test Key &amp; Fetch Models
+          </button>
+          <span id="cfg-test-status" class="muted"></span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="legal-note">Saved to ~/.config/radian-design/config.toml</span>
+        <div class="footer-actions">
+          <button id="btn-cancel-settings" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="btn-save-settings" class="btn btn-primary" type="button">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Web Preview Overlay (Same Tab) -->
+  <div id="modal-live-preview" class="live-overlay hidden" role="dialog" aria-modal="true">
+    <div class="live-overlay-bar">
+      <div class="topbar-left">
+        <strong>Live Web Preview</strong>
+        <span id="live-preview-badge" class="status-pill">Ready</span>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-regen-preview" class="btn btn-primary btn-sm" type="button">
+          Regenerate with AI
+        </button>
+        <button id="btn-close-preview" class="btn btn-secondary btn-sm" type="button">
+          Back to Studio
+        </button>
+      </div>
+    </div>
+    <div id="live-preview-loading" class="live-loading hidden">
+      <span class="spinner spinner-lg"></span>
+      <span>Generating rich live web preview with AI...</span>
+    </div>
+    <iframe id="live-preview-iframe" class="live-iframe" title="Live Web Preview"></iframe>
+  </div>
+
+  <!-- Floating Bottom-Right Toast Notification -->
+  <div id="studio-toast" class="studio-toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/specimens.js?v=14"></script>
+  <script src="/static/studio.js?v=14"></script>
+</body>
+</html>

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Radian Design — Static Web Playground</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#086AD8",
+            "background-light": "#f5f7f8",
+            "background-dark": "#101822",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    :root {
+      --radian-primary: #086AD8;
+      --radian-neutral: #64748B;
+      --radian-radius: 8px;
+      --radian-font: 'Public Sans', sans-serif;
+      --radian-base-size: 14px;
+    }
+    .specimen-root {
+      font-family: var(--radian-font);
+      font-size: var(--radian-base-size);
+    }
+    .specimen-radius {
+      border-radius: var(--radian-radius);
+    }
+    .specimen-primary-bg {
+      background-color: var(--radian-primary);
+    }
+    .specimen-primary-text {
+      color: var(--radian-primary);
+    }
+    .specimen-primary-border {
+      border-color: var(--radian-primary);
+    }
+    .specimen-neutral-text {
+      color: var(--radian-neutral);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #086AD8;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display antialiased min-h-screen flex flex-col">
+<!-- 1. Top Announcement Banner -->
+<div class="bg-slate-900 dark:bg-slate-950 text-slate-100 px-4 py-2 text-xs flex flex-wrap items-center justify-center gap-3">
+<span class="inline-flex items-center gap-1.5 font-medium text-slate-300">
+<span class="material-symbols-outlined text-primary">terminal</span>
+      Unlock Image-to-DESIGN.md &amp; Git project sync with the local Python CLI:
+    </span>
+<button class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-100 px-2.5 py-1 rounded font-mono text-[11px] transition-colors duration-150" id="copy-cli-btn" type="button">
+<span>uv tool install radian-design</span>
+<span class="material-symbols-outlined text-[14px] text-slate-400">content_copy</span>
+</button>
+</div>
+<!-- 2. Header Bar (TopNavBar) -->
+<header class="sticky top-0 z-30 w-full bg-white dark:bg-slate-900/95 backdrop-blur">
+<div class="flex justify-between items-center w-full max-w-[1600px] mx-auto px-6 h-16">
+<!-- Brand -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-extrabold text-sm tracking-tight">
+          R
+        </div>
+<div class="flex items-baseline gap-2">
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Radian Design</span>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400 hidden sm:inline">Playground</span>
+</div>
+</div>
+<!-- Center: Preset Selector & Theme Toggle -->
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-background-light dark:bg-slate-800 px-3 py-1.5 rounded-lg">
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400 hidden md:inline">Preset</span>
+<select class="bg-transparent border-0 text-xs font-semibold text-slate-900 dark:text-slate-100 focus:ring-0 py-0 pl-1 pr-6 cursor-pointer" id="preset-selector">
+<option value="minimalist-saas">Minimalist SaaS</option>
+<option value="editorial-serif">Editorial Serif</option>
+<option value="fintech-contrast">Fintech High-Contrast</option>
+</select>
+</div>
+<button class="p-2 rounded-lg bg-background-light dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors duration-150" id="theme-toggle-btn" title="Toggle Light/Dark Mode" type="button">
+<span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
+</button>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-2.5">
+<span class="hidden lg:inline-flex items-center px-2 py-1 rounded text-[11px] font-mono bg-background-light dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+          127.0.0.1
+        </span>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-background-light dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-semibold transition-colors duration-150" id="copy-css-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">code</span>
+<span>Copy CSS</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary hover:opacity-90 text-white text-xs font-semibold transition-opacity duration-150" id="download-md-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>Download DESIGN.md</span>
+</button>
+<button class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-background-light dark:hover:bg-slate-800 transition-colors duration-150 hidden sm:inline-flex" title="Settings" type="button">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- 3. Main Split Workspace -->
+<main class="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto">
+<!-- Left Compact Token Panel (340px width on desktop) -->
+<aside class="w-full lg:w-[340px] shrink-0 bg-white dark:bg-slate-900 p-5 flex flex-col gap-6 lg:min-h-[calc(100vh-100px)]">
+<div class="flex items-center justify-between">
+<h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Design Tokens</h2>
+<span class="text-[11px] font-mono text-primary bg-primary/10 px-2 py-0.5 rounded-full font-semibold">Live</span>
+</div>
+<!-- Primary Color Picker -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-semibold text-slate-800 dark:text-slate-200" for="primary-color-input">Primary Brand</label>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" id="wcag-badge">
+            AAA 7.2:1
+          </span>
+</div>
+<div class="flex items-center gap-2.5 bg-background-light dark:bg-slate-800 p-2 rounded-lg">
+<input class="w-8 h-8 rounded cursor-pointer border-0 bg-transparent p-0" id="primary-color-input" type="color" value="#086AD8"/>
+<div class="flex-1 min-w-0">
+<div class="text-xs font-mono font-semibold text-slate-900 dark:text-white" id="primary-hex-label">#086AD8</div>
+<div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate" id="primary-oklch-label">oklch(0.54 0.19 256)</div>
+</div>
+</div>
+</div>
+<!-- Neutral Color Picker -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-semibold text-slate-800 dark:text-slate-200" for="neutral-color-input">Neutral Slate</label>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300" id="neutral-wcag-badge">
+            AA 4.8:1
+          </span>
+</div>
+<div class="flex items-center gap-2.5 bg-background-light dark:bg-slate-800 p-2 rounded-lg">
+<input class="w-8 h-8 rounded cursor-pointer border-0 bg-transparent p-0" id="neutral-color-input" type="color" value="#64748B"/>
+<div class="flex-1 min-w-0">
+<div class="text-xs font-mono font-semibold text-slate-900 dark:text-white" id="neutral-hex-label">#64748B</div>
+<div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate" id="neutral-oklch-label">oklch(0.55 0.04 257)</div>
+</div>
+</div>
+</div>
+<!-- Typography Selector -->
+<div class="flex flex-col gap-3">
+<label class="text-xs font-semibold text-slate-800 dark:text-slate-200" for="font-family-select">Typography Pairing</label>
+<select class="w-full rounded-lg bg-background-light dark:bg-slate-800 border-0 text-xs font-medium text-slate-900 dark:text-slate-100 py-2 px-3 focus:ring-2 focus:ring-primary" id="font-family-select">
+<option value="'Public Sans', sans-serif">Public Sans (Geometric UI)</option>
+<option value="'Inter', sans-serif">Inter (Neutral SaaS)</option>
+<option value="'Newsreader', serif">Newsreader (Editorial Serif)</option>
+<option value="'JetBrains Mono', monospace">JetBrains Mono (Developer)</option>
+</select>
+<div class="flex items-center justify-between pt-1">
+<span class="text-xs text-slate-600 dark:text-slate-400">Base Size</span>
+<span class="text-xs font-mono font-semibold text-slate-900 dark:text-white" id="base-size-label">14px</span>
+</div>
+<input class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer" id="base-size-slider" max="18" min="12" type="range" value="14"/>
+</div>
+<!-- Radius Slider -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-semibold text-slate-800 dark:text-slate-200" for="radius-slider">Border Radius</label>
+<span class="text-xs font-mono font-semibold text-slate-900 dark:text-white" id="radius-label">8px</span>
+</div>
+<input class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer" id="radius-slider" max="24" min="0" type="range" value="8"/>
+<div class="flex justify-between text-[10px] font-mono text-slate-400">
+<span>0px (Sharp)</span>
+<span>12px</span>
+<span>24px (Pill)</span>
+</div>
+</div>
+<!-- Quick Token Summary -->
+<div class="mt-auto pt-4 border-t border-slate-100 dark:border-slate-800">
+<div class="bg-background-light dark:bg-slate-800/70 rounded-lg p-3 text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[16px] mt-0.5">info</span>
+<span>Changes apply instantaneously to all specimen previews and exported tokens.</span>
+</div>
+</div>
+</aside>
+<!-- Right Full Specimen Canvas -->
+<section class="flex-1 flex flex-col p-4 lg:p-6 gap-4 overflow-hidden">
+<!-- Canvas Toolbar: Tabs + Viewport Toggle -->
+<div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 px-3 py-2 rounded-xl">
+<!-- Specimen Tabs -->
+<div class="flex items-center gap-1 overflow-x-auto" id="specimen-tabs">
+<button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-background-light dark:hover:bg-slate-800 transition-colors" data-tab="token-sheet" type="button">Token Sheet</button>
+<button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary/10 text-primary transition-colors" data-tab="saas-dashboard" type="button">SaaS Dashboard</button>
+<button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-background-light dark:hover:bg-slate-800 transition-colors" data-tab="auth-form" type="button">Auth &amp; Form</button>
+<button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-background-light dark:hover:bg-slate-800 transition-colors" data-tab="landing-page" type="button">Landing Page</button>
+<button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-background-light dark:hover:bg-slate-800 transition-colors" data-tab="e-commerce" type="button">E-Commerce</button>
+</div>
+<!-- Viewport Toggle -->
+<div class="flex items-center gap-1 bg-background-light dark:bg-slate-800 p-1 rounded-lg">
+<button class="px-2.5 py-1 rounded text-xs font-mono font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all" id="vp-desktop" type="button">1440px</button>
+<button class="px-2.5 py-1 rounded text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all" id="vp-mobile" type="button">390px</button>
+</div>
+</div>
+<!-- Specimen Preview Frame -->
+<div class="flex-1 flex justify-center items-start overflow-auto py-2">
+<div class="specimen-root w-full max-w-full bg-white dark:bg-slate-900 rounded-xl shadow-sm p-6 transition-all duration-300" id="specimen-frame">
+<!-- TAB 1: SaaS Dashboard (Default Active) -->
+<div class="specimen-panel flex flex-col gap-6" id="panel-saas-dashboard">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div>
+<h1 class="text-xl font-bold text-slate-900 dark:text-white">Workspace Overview</h1>
+<p class="text-sm specimen-neutral-text">Real-time design system adoption and token health.</p>
+</div>
+<button class="specimen-primary-bg specimen-radius text-white px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>New Release</span>
+</button>
+</div>
+<!-- Bento KPI Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-background-light dark:bg-slate-800/70 p-4 specimen-radius flex flex-col gap-2">
+<span class="text-xs font-medium specimen-neutral-text">Active Components</span>
+<div class="flex items-baseline justify-between">
+<span class="text-2xl font-bold text-slate-900 dark:text-white">148</span>
+<span class="text-xs font-semibold specimen-primary-text">+12.4%</span>
+</div>
+</div>
+<div class="bg-background-light dark:bg-slate-800/70 p-4 specimen-radius flex flex-col gap-2">
+<span class="text-xs font-medium specimen-neutral-text">Token Coverage</span>
+<div class="flex items-baseline justify-between">
+<span class="text-2xl font-bold text-slate-900 dark:text-white">98.2%</span>
+<span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Optimal</span>
+</div>
+</div>
+<div class="bg-background-light dark:bg-slate-800/70 p-4 specimen-radius flex flex-col gap-2">
+<span class="text-xs font-medium specimen-neutral-text">WCAG Compliance</span>
+<div class="flex items-baseline justify-between">
+<span class="text-2xl font-bold text-slate-900 dark:text-white">100%</span>
+<span class="text-xs font-semibold specimen-primary-text">AA / AAA</span>
+</div>
+</div>
+</div>
+<!-- Asymmetric Bento Row -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+<div class="lg:col-span-2 bg-background-light dark:bg-slate-800/70 p-5 specimen-radius flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold text-slate-900 dark:text-white">Weekly Sync Activity</h3>
+<span class="text-xs specimen-neutral-text font-mono">Last 7 days</span>
+</div>
+<div class="flex items-end gap-3 h-36 pt-4">
+<div class="flex-1 bg-slate-200 dark:bg-slate-700 specimen-radius h-1/2"></div>
+<div class="flex-1 bg-slate-200 dark:bg-slate-700 specimen-radius h-3/4"></div>
+<div class="flex-1 specimen-primary-bg specimen-radius h-full opacity-80"></div>
+<div class="flex-1 bg-slate-200 dark:bg-slate-700 specimen-radius h-2/3"></div>
+<div class="flex-1 specimen-primary-bg specimen-radius h-5/6"></div>
+<div class="flex-1 bg-slate-200 dark:bg-slate-700 specimen-radius h-3/5"></div>
+<div class="flex-1 specimen-primary-bg specimen-radius h-4/5"></div>
+</div>
+</div>
+<div class="bg-background-light dark:bg-slate-800/70 p-5 specimen-radius flex flex-col gap-3">
+<h3 class="text-sm font-bold text-slate-900 dark:text-white">Recent Commits</h3>
+<div class="flex flex-col gap-3 text-xs">
+<div class="flex items-center justify-between">
+<span class="font-medium text-slate-800 dark:text-slate-200">feat: update primary</span>
+<span class="font-mono specimen-neutral-text">2m ago</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-medium text-slate-800 dark:text-slate-200">fix: radius scale</span>
+<span class="font-mono specimen-neutral-text">1h ago</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-medium text-slate-800 dark:text-slate-200">chore: sync DESIGN.md</span>
+<span class="font-mono specimen-neutral-text">4h ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 2: Token Sheet -->
+<div class="specimen-panel hidden flex-col gap-6" id="panel-token-sheet">
+<div>
+<h1 class="text-xl font-bold text-slate-900 dark:text-white">Token Sheet</h1>
+<p class="text-sm specimen-neutral-text">Live color swatches, typography scale, and elevation.</p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+<div class="flex flex-col gap-2">
+<div class="h-20 specimen-primary-bg specimen-radius"></div>
+<span class="text-xs font-semibold text-slate-900 dark:text-white">Primary</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="h-20 specimen-primary-bg opacity-80 specimen-radius"></div>
+<span class="text-xs font-semibold text-slate-900 dark:text-white">Primary 80%</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="h-20 bg-slate-500 specimen-radius"></div>
+<span class="text-xs font-semibold text-slate-900 dark:text-white">Neutral</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="h-20 bg-background-light dark:bg-slate-800 specimen-radius"></div>
+<span class="text-xs font-semibold text-slate-900 dark:text-white">Surface</span>
+</div>
+</div>
+<div class="bg-background-light dark:bg-slate-800/70 p-5 specimen-radius flex flex-col gap-2">
+<div class="text-2xl font-bold text-slate-900 dark:text-white">Display Heading / 24px</div>
+<div class="text-base font-semibold text-slate-800 dark:text-slate-200">Section Subheading / 16px</div>
+<div class="text-sm specimen-neutral-text">Body copy demonstrates the selected font pairing and base size readability across light and dark surfaces.</div>
+</div>
+</div>
+<!-- TAB 3: Auth & Form -->
+<div class="specimen-panel hidden flex-col items-center justify-center py-6" id="panel-auth-form">
+<div class="w-full max-w-sm bg-background-light dark:bg-slate-800/70 p-6 specimen-radius flex flex-col gap-4">
+<div>
+<h2 class="text-lg font-bold text-slate-900 dark:text-white">Sign in to Radian</h2>
+<p class="text-xs specimen-neutral-text">Enter your workspace credentials.</p>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-slate-700 dark:text-slate-300">Work Email</label>
+<input class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border-0 specimen-radius text-slate-900 dark:text-white focus:ring-2 focus:ring-primary" type="email" value="alex@radiandesign.dev"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-slate-700 dark:text-slate-300">Password</label>
+<input class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border-0 specimen-radius text-slate-900 dark:text-white focus:ring-2 focus:ring-primary" type="password" value="••••••••••••"/>
+</div>
+<button class="w-full specimen-primary-bg specimen-radius text-white py-2.5 text-xs font-semibold mt-1" type="button">
+                Continue
+              </button>
+</div>
+</div>
+<!-- TAB 4: Landing Page -->
+<div class="specimen-panel hidden flex-col gap-6 py-4" id="panel-landing-page">
+<div class="text-center max-w-xl mx-auto flex flex-col gap-3">
+<span class="inline-block mx-auto px-3 py-1 text-[11px] font-semibold specimen-primary-text bg-primary/10 rounded-full">v2.4 Now Available</span>
+<h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Ship consistent UI at the speed of thought.</h1>
+<p class="text-sm specimen-neutral-text">Generate, validate, and sync your design tokens directly from your terminal or browser.</p>
+<div class="flex items-center justify-center gap-3 pt-2">
+<button class="specimen-primary-bg specimen-radius text-white px-5 py-2.5 text-xs font-semibold" type="button">Get Started</button>
+<button class="bg-background-light dark:bg-slate-800 specimen-radius text-slate-900 dark:text-white px-5 py-2.5 text-xs font-semibold" type="button">Read Docs</button>
+</div>
+</div>
+</div>
+<!-- TAB 5: E-Commerce -->
+<div class="specimen-panel hidden flex-col gap-6" id="panel-e-commerce">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="bg-background-light dark:bg-slate-800/70 p-4 specimen-radius flex flex-col gap-3">
+<div class="h-36 bg-slate-200 dark:bg-slate-700 specimen-radius flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-slate-400">headphones</span>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white">Studio Reference Pro</h3>
+<p class="text-xs specimen-neutral-text">Wireless ANC Headphones</p>
+</div>
+<span class="text-sm font-bold specimen-primary-text">$299</span>
+</div>
+<button class="w-full specimen-primary-bg specimen-radius text-white py-2 text-xs font-semibold" type="button">Add to Cart</button>
+</div>
+<div class="bg-background-light dark:bg-slate-800/70 p-4 specimen-radius flex flex-col gap-3">
+<div class="h-36 bg-slate-200 dark:bg-slate-700 specimen-radius flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-slate-400">watch</span>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white">Chrono Minimal</h3>
+<p class="text-xs specimen-neutral-text">Titanium Smart Watch</p>
+</div>
+<span class="text-sm font-bold specimen-primary-text">$349</span>
+</div>
+<button class="w-full specimen-primary-bg specimen-radius text-white py-2 text-xs font-semibold" type="button">Add to Cart</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-lg text-xs font-semibold shadow-lg" id="toast">
+<span class="material-symbols-outlined text-[16px] text-emerald-400 dark:text-emerald-600">check_circle</span>
+<span id="toast-msg">Copied to clipboard</span>
+</div>
+<script>
+    (function () {
+      const root = document.documentElement;
+      const primaryInput = document.getElementById('primary-color-input');
+      const neutralInput = document.getElementById('neutral-color-input');
+      const primaryHexLabel = document.getElementById('primary-hex-label');
+      const neutralHexLabel = document.getElementById('neutral-hex-label');
+      const primaryOklchLabel = document.getElementById('primary-oklch-label');
+      const neutralOklchLabel = document.getElementById('neutral-oklch-label');
+      const wcagBadge = document.getElementById('wcag-badge');
+      const neutralWcagBadge = document.getElementById('neutral-wcag-badge');
+      const fontSelect = document.getElementById('font-family-select');
+      const baseSizeSlider = document.getElementById('base-size-slider');
+      const baseSizeLabel = document.getElementById('base-size-label');
+      const radiusSlider = document.getElementById('radius-slider');
+      const radiusLabel = document.getElementById('radius-label');
+      const presetSelector = document.getElementById('preset-selector');
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      const specimenFrame = document.getElementById('specimen-frame');
+      const vpDesktop = document.getElementById('vp-desktop');
+      const vpMobile = document.getElementById('vp-mobile');
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2200);
+      }
+
+      function hexToRgb(hex) {
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean, 16);
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+      }
+
+      function luminance(r, g, b) {
+        const a = [r, g, b].map((v) => {
+          v /= 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        });
+        return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+      }
+
+      function contrastRatio(hex1, hex2) {
+        const [r1, g1, b1] = hexToRgb(hex1);
+        const [r2, g2, b2] = hexToRgb(hex2);
+        const l1 = luminance(r1, g1, b1);
+        const l2 = luminance(r2, g2, b2);
+        const brightest = Math.max(l1, l2);
+        const darkest = Math.min(l1, l2);
+        return (brightest + 0.05) / (darkest + 0.05);
+      }
+
+      function approxOklch(hex) {
+        const [r, g, b] = hexToRgb(hex);
+        const l = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+        const max = Math.max(r, g, b) / 255;
+        const min = Math.min(r, g, b) / 255;
+        const c = ((max - min) * 0.35).toFixed(2);
+        const h = Math.round(((r * 1 + g * 2 + b * 3) % 360));
+        return `oklch(${(0.35 + l * 0.55).toFixed(2)} ${c} ${h})`;
+      }
+
+      function updateTokens() {
+        const pHex = primaryInput.value.toUpperCase();
+        const nHex = neutralInput.value.toUpperCase();
+        root.style.setProperty('--radian-primary', pHex);
+        root.style.setProperty('--radian-neutral', nHex);
+        root.style.setProperty('--radian-font', fontSelect.value);
+        root.style.setProperty('--radian-base-size', baseSizeSlider.value + 'px');
+        root.style.setProperty('--radian-radius', radiusSlider.value + 'px');
+
+        primaryHexLabel.textContent = pHex;
+        neutralHexLabel.textContent = nHex;
+        primaryOklchLabel.textContent = approxOklch(pHex);
+        neutralOklchLabel.textContent = approxOklch(nHex);
+        baseSizeLabel.textContent = baseSizeSlider.value + 'px';
+        radiusLabel.textContent = radiusSlider.value + 'px';
+
+        const pRatio = contrastRatio(pHex, '#FFFFFF').toFixed(1);
+        const pLevel = pRatio >= 7 ? 'AAA' : pRatio >= 4.5 ? 'AA' : 'Fail';
+        wcagBadge.textContent = `${pLevel} ${pRatio}:1`;
+
+        const nRatio = contrastRatio(nHex, '#FFFFFF').toFixed(1);
+        const nLevel = nRatio >= 7 ? 'AAA' : nRatio >= 4.5 ? 'AA' : 'Fail';
+        neutralWcagBadge.textContent = `${nLevel} ${nRatio}:1`;
+      }
+
+      primaryInput.addEventListener('input', updateTokens);
+      neutralInput.addEventListener('input', updateTokens);
+      fontSelect.addEventListener('change', updateTokens);
+      baseSizeSlider.addEventListener('input', updateTokens);
+      radiusSlider.addEventListener('input', updateTokens);
+
+      presetSelector.addEventListener('change', () => {
+        const val = presetSelector.value;
+        if (val === 'minimalist-saas') {
+          primaryInput.value = '#086AD8';
+          neutralInput.value = '#64748B';
+          fontSelect.value = "'Public Sans', sans-serif";
+          radiusSlider.value = 8;
+        } else if (val === 'editorial-serif') {
+          primaryInput.value = '#9A3412';
+          neutralInput.value = '#57534E';
+          fontSelect.value = "'Newsreader', serif";
+          radiusSlider.value = 2;
+        } else if (val === 'fintech-contrast') {
+          primaryInput.value = '#059669';
+          neutralInput.value = '#334155';
+          fontSelect.value = "'Inter', sans-serif";
+          radiusSlider.value = 12;
+        }
+        updateTokens();
+      });
+
+      themeToggleBtn.addEventListener('click', () => {
+        root.classList.toggle('dark');
+        themeIcon.textContent = root.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+      });
+
+      // Tabs
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.specimen-panel');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          tabBtns.forEach((b) => {
+            b.classList.remove('bg-primary/10', 'text-primary');
+            b.classList.add('text-slate-600', 'dark:text-slate-400');
+          });
+          btn.classList.add('bg-primary/10', 'text-primary');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-400');
+
+          panels.forEach((p) => {
+            if (p.id === 'panel-' + target) {
+              p.classList.remove('hidden');
+              p.classList.add('flex');
+            } else {
+              p.classList.add('hidden');
+              p.classList.remove('flex');
+            }
+          });
+        });
+      });
+
+      // Viewport Toggle
+      vpDesktop.addEventListener('click', () => {
+        specimenFrame.style.maxWidth = '100%';
+        vpDesktop.classList.add('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+        vpMobile.classList.remove('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+      });
+      vpMobile.addEventListener('click', () => {
+        specimenFrame.style.maxWidth = '390px';
+        vpMobile.classList.add('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+        vpDesktop.classList.remove('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+      });
+
+      // Copy CLI
+      document.getElementById('copy-cli-btn').addEventListener('click', () => {
+        navigator.clipboard?.writeText('uv tool install radian-design');
+        showToast('CLI command copied');
+      });
+
+      // Copy CSS
+      document.getElementById('copy-css-btn').addEventListener('click', () => {
+        const css = `:root {\n  --radian-primary: ${primaryInput.value};\n  --radian-neutral: ${neutralInput.value};\n  --radian-font: ${fontSelect.value};\n  --radian-base-size: ${baseSizeSlider.value}px;\n  --radian-radius: ${radiusSlider.value}px;\n}`;
+        navigator.clipboard?.writeText(css);
+        showToast('CSS variables copied');
+      });
+
+      // Download DESIGN.md
+      document.getElementById('download-md-btn').addEventListener('click', () => {
+        const md = `# Radian Design System\n\n## Tokens\n- **Primary**: \`${primaryInput.value}\`\n- **Neutral**: \`${neutralInput.value}\`\n- **Font**: ${fontSelect.value}\n- **Base Size**: ${baseSizeSlider.value}px\n- **Radius**: ${radiusSlider.value}px\n`;
+        const blob = new Blob([md], { type: 'text/markdown' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'DESIGN.md';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Downloaded DESIGN.md');
+      });
+
+      updateTokens();
+    })();
+  </script>
+</body></html>

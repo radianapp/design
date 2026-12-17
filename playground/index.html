@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radian Design — Static Web Playground</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23086AD8'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23FFF' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top Announcement Banner -->
+  <div class="cli-banner">
+    <span>Want <strong>Image-to-DESIGN.md</strong> (Pillow + BYOK/Ollama) &amp; local Git sync?</span>
+    <code>uv tool install radian-design</code>
+  </div>
+
+  <!-- Header Bar -->
+  <header class="pg-header">
+    <div class="pg-brand">
+      <span class="brand-mark">R</span>
+      <span>Radian Design Playground</span>
+    </div>
+    <div class="pg-actions">
+      <select id="pg-preset" aria-label="Preset selector">
+        <option value="minimalist-saas">Minimalist SaaS</option>
+        <option value="editorial-serif">Editorial Serif</option>
+        <option value="fintech-contrast">Fintech High-Contrast</option>
+      </select>
+      <button id="pg-theme-toggle" class="btn btn-secondary" type="button">Dark Mode</button>
+      <button id="pg-copy-css" class="btn btn-secondary" type="button">Copy CSS</button>
+      <button id="pg-download-md" class="btn btn-primary" type="button">Download DESIGN.md</button>
+    </div>
+  </header>
+
+  <div id="pg-toast" class="pg-toast hidden" role="status"></div>
+
+  <main class="pg-workspace">
+    <!-- Left Compact Token Panel (340px) -->
+    <aside class="pg-editor">
+      <h2>Quick Token Editor</h2>
+      <div class="field">
+        <label for="pg-primary-hex">Primary Color</label>
+        <div class="color-wrap">
+          <input id="pg-primary-picker" type="color" value="#086AD8">
+          <input id="pg-primary-hex" type="text" value="#086AD8" maxlength="7">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pg-neutral-hex">Neutral Color</label>
+        <div class="color-wrap">
+          <input id="pg-neutral-picker" type="color" value="#64748B">
+          <input id="pg-neutral-hex" type="text" value="#64748B" maxlength="7">
+        </div>
+      </div>
+
+      <div id="pg-hex-error" class="pg-error hidden"></div>
+
+      <div class="wcag-box">
+        <div class="wcag-row">
+          <span>Primary / Surface</span>
+          <span id="pg-wcag-primary" class="badge">AA</span>
+        </div>
+        <div class="wcag-row">
+          <span>On-Primary / Primary</span>
+          <span id="pg-wcag-on-primary" class="badge">AAA</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pg-font">Typography Pairing</label>
+        <select id="pg-font">
+          <option value="Inter, system-ui, sans-serif">Inter (Modern Sans)</option>
+          <option value="Plus Jakarta Sans, Inter, sans-serif">Plus Jakarta Sans</option>
+          <option value="Georgia, serif">Editorial Serif</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="pg-radius">Border Radius: <strong id="pg-radius-label">8px</strong></label>
+        <input id="pg-radius" type="range" min="0" max="20" step="2" value="8">
+      </div>
+    </aside>
+
+    <!-- Right Full Specimen Canvas -->
+    <section class="pg-canvas">
+      <div class="canvas-bar">
+        <div class="case-tabs">
+          <button class="case-tab active" data-case="token-sheet" type="button">Token Sheet</button>
+          <button class="case-tab" data-case="saas-dashboard" type="button">SaaS Dashboard</button>
+          <button class="case-tab" data-case="auth-form" type="button">Auth &amp; Form</button>
+          <button class="case-tab" data-case="landing-page" type="button">Landing Page</button>
+          <button class="case-tab" data-case="e-commerce" type="button">E-Commerce</button>
+        </div>
+        <div class="vp-group">
+          <button id="pg-vp-1440" class="vp-btn active" type="button">1440px</button>
+          <button id="pg-vp-390" class="vp-btn" type="button">390px</button>
+        </div>
+      </div>
+
+      <div class="canvas-stage">
+        <div id="pg-frame" class="pg-frame"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

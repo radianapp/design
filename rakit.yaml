@@ -1,0 +1,21 @@
+# rakit.yaml — Konfigurasi Orkestrasi Proyek RAKIT v2.0
+version: 2
+project:
+  slug: "radian-design"
+  name: "radian-design"
+  default_branch: "main"
+  daily_token_limit: 1000000
+security:
+  block_dotenv: true
+  staging_allowlist:
+    - "127.0.0.1"
+    - "localhost"
+verification:
+  lint_command: "uv run ruff check src tests"
+  test_command: "uv run pytest"
+  e2e_dir: ""
+  e2e_command: ""
+  # Percepatan `rakit verify`: hasil lulus pada pohon kerja identik dipakai ulang (cache). verify_timeout = batas waktu per perintah (detik). targeted_test_command = tes terarah untuk G2 ({files} = berkas tes yang berubah; aktif dengan --targeted atau verify_targeted: true); G3 tetap suite penuh.
+  verify_timeout: 1800
+  # Folder hasil uji (mis. test-results/{ticket}; {ticket} = kunci tiket aktif). Gambar BARU di sini dikompres lalu diunggah saat `rakit verify`; video hanya dicatat. Folder juga diekspor ke perintah uji sebagai RAKIT_EVIDENCE_DIR. Kosong = tidak ada yang dikumpulkan.
+  evidence_dir: ""
