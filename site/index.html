@@ -269,6 +269,7 @@
         </nav>
         <button id="btn-lang" class="btn btn-sm" type="button">EN</button>
         <a href="https://github.com/radianapp/design.git" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub</a>
+        <radian-app-launcher current="design" src="./apps.json"></radian-app-launcher>
       </div>
     </div>
   </header>
@@ -367,9 +368,10 @@ uv tool install .</pre>
           <div class="install-item">
             <div class="install-item-head">
               <strong data-i18n="inst_s3">Langkah 3: Jalankan Studio di browser Anda</strong>
-              <button class="btn btn-sm copy-btn" data-copy="radian-design studio">Copy</button>
+              <button class="btn btn-sm copy-btn" data-copy="design studio">Copy</button>
             </div>
-            <pre>radian-design studio</pre>
+            <pre>design studio
+# atau: radian-design studio</pre>
           </div>
         </div>
       </div>
@@ -632,5 +634,6 @@ uv tool install .</pre>
       });
     });
   </script>
+  <script src="./launcher.js" defer></script>
 </body>
 </html>

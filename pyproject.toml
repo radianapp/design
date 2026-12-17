@@ -36,6 +36,7 @@ dependencies = [
 
 [project.scripts]
 radian-design = "radian_design.cli:main"
+design = "radian_design.cli:main"
 
 [project.urls]
 Homepage = "https://design.radian.web.id"
